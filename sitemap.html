@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mapa da plataforma – DealeGear</title>
+<meta name="description" content="Mapa com as páginas e seções da DealeGear." />
+<link rel="icon" type="image/webp" href="img/favicon/dealegear-fav.webp" />
+<style>
+:root{
+  --bg:#f7f7f4; --card:#fff; --text:#14181f; --muted:#566070; --line:#d9dbd4;
+  --accent:#0b6e4f; --on-accent:#fff; --soft:#e9efe9;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1116; --card:#151a21; --text:#e6e8eb; --muted:#9aa4b2; --line:#262c36;
+    --accent:#4ade9b; --on-accent:#04210f; --soft:#14211b; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1116; --card:#151a21; --text:#e6e8eb; --muted:#9aa4b2; --line:#262c36;
+  --accent:#4ade9b; --on-accent:#04210f; --soft:#14211b; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:1.02rem/1.75 var(--sans)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+.top{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.top a{text-decoration:none;font-family:var(--mono)}
+.icon-btn{background:none;border:1px solid var(--line);color:var(--text);border-radius:.5rem;padding:.35rem .6rem;font:inherit;cursor:pointer}
+h1{font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.15;letter-spacing:-.03em;margin:2.5rem 0 .5rem}
+.meta{font:.85rem var(--mono);color:var(--muted);margin:0 0 2rem}
+h2{font-size:1.25rem;margin:2rem 0 .4rem;letter-spacing:-.02em}
+h2::before{content:"// ";font-family:var(--mono);color:var(--accent);font-weight:400}
+ul{padding-left:1.3rem}
+.fill{background:var(--soft);border:1px dashed var(--accent);border-radius:.3rem;padding:0 .35rem}
+.map ul{list-style:none;padding-left:0}
+.map li{padding:.25rem 0}
+.map ul ul{padding-left:1.2rem;margin:.2rem 0}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding:1.5rem 0 3rem;color:var(--muted);font-size:.9rem}
+footer a{margin-right:1rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="index.html">← DealeGear</a><button class="icon-btn" id="tema" type="button" aria-label="Alternar tema">◐</button></div>
+  <main>
+    <h1>Mapa da plataforma</h1>
+
+    <div class="map">
+    <h2>Início</h2>
+    <ul>
+      <li><a href="index.html#sobre">Sobre</a></li>
+      <li><a href="index.html#andamento">Em andamento</a></li>
+      <li><a href="index.html#estudos">Estudos</a> <span class="meta">(materiais no GitHub)</span></li>
+      <li><a href="index.html#projetos">Projetos</a> <span class="meta">(um site para cada projeto)</span></li>
+      <li><a href="index.html#metodo">Método</a></li>
+      <li><a href="index.html#ferramentas">Ferramentas</a>
+        <ul>
+          <li><a href="gearhub/index.html">GearHub</a></li>
+          <li><a href="gearstep/index.html">GearStep</a></li>
+          <li><a href="gearspark/index.html">GearSpark</a></li>
+        </ul>
+      </li>
+    </ul>
+    <h2>Publicações</h2>
+    <ul><li><a href="technotes/index.html">Notas Técnicas</a></li></ul>
+    <h2>Institucional</h2>
+    <ul>
+      <li><a href="about.html">Sobre</a></li>
+      <li><a href="termos.html">Termos de Uso</a></li>
+      <li><a href="privacidade.html">Política de Privacidade</a></li>
+      <li><a href="licenca.html">Licença de Uso</a></li>
+      <li><a href="sitemap.html">Mapa da plataforma</a></li>
+    </ul>
+    </div>
+
+  </main>
+  <footer>
+    <a href="termos.html">Termos de Uso</a><a href="privacidade.html">Privacidade</a><a href="licenca.html">Licença</a><a href="sitemap.html">Mapa da plataforma</a>
+  </footer>
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  try { var th = localStorage.getItem("theme"); if (th) root.setAttribute("data-theme", th); } catch (e) {}
+  document.getElementById("tema").addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var nw = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", nw);
+    try { localStorage.setItem("theme", nw); } catch (e) {}
+  });
+})();
+</script>
+<!-- MÉTRICAS: cole aqui o mesmo código de contador usado na página inicial. -->
+</body>
+</html>

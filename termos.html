@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Termos de Uso – DealeGear</title>
+<meta name="description" content="Condições de uso do site DealeGear." />
+<link rel="icon" type="image/webp" href="img/favicon/dealegear-fav.webp" />
+<style>
+:root{
+  --bg:#f7f7f4; --card:#fff; --text:#14181f; --muted:#566070; --line:#d9dbd4;
+  --accent:#0b6e4f; --on-accent:#fff; --soft:#e9efe9;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1116; --card:#151a21; --text:#e6e8eb; --muted:#9aa4b2; --line:#262c36;
+    --accent:#4ade9b; --on-accent:#04210f; --soft:#14211b; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1116; --card:#151a21; --text:#e6e8eb; --muted:#9aa4b2; --line:#262c36;
+  --accent:#4ade9b; --on-accent:#04210f; --soft:#14211b; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:1.02rem/1.75 var(--sans)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+.top{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.top a{text-decoration:none;font-family:var(--mono)}
+.icon-btn{background:none;border:1px solid var(--line);color:var(--text);border-radius:.5rem;padding:.35rem .6rem;font:inherit;cursor:pointer}
+h1{font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.15;letter-spacing:-.03em;margin:2.5rem 0 .5rem}
+.meta{font:.85rem var(--mono);color:var(--muted);margin:0 0 2rem}
+h2{font-size:1.25rem;margin:2rem 0 .4rem;letter-spacing:-.02em}
+h2::before{content:"// ";font-family:var(--mono);color:var(--accent);font-weight:400}
+ul{padding-left:1.3rem}
+.fill{background:var(--soft);border:1px dashed var(--accent);border-radius:.3rem;padding:0 .35rem}
+.map ul{list-style:none;padding-left:0}
+.map li{padding:.25rem 0}
+.map ul ul{padding-left:1.2rem;margin:.2rem 0}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding:1.5rem 0 3rem;color:var(--muted);font-size:.9rem}
+footer a{margin-right:1rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="index.html">← DealeGear</a><button class="icon-btn" id="tema" type="button" aria-label="Alternar tema">◐</button></div>
+  <main>
+    <h1>Termos de Uso</h1>
+<p class="meta">Última atualização: 29 de novembro de 2026</p>
+    <p>Ao acessar e usar este site, você concorda com os termos abaixo. Se não concordar, não utilize o site.</p>
+    <h2>1. O que é a DealeGear</h2>
+    <p>A DealeGear é um projeto e marca registrada lançada em 2021. Este site reúne estudos, protótipos conceituais e ferramentas para quem quer desenvolver o próprio projeto. O conteúdo é publicado sem fins lucrativos.</p>
+    <h2>2. Natureza do conteúdo</h2>
+    <ul>
+      <li>O conteúdo é informativo e educativo. Não constitui consultoria financeira, jurídica, médica, contábil ou de qualquer outra atividade profissional regulamentada.</li>
+      <li>Os projetos apresentados são protótipos conceituais e podem estar em fases iniciais. Não há garantia de que funcionem, de que estejam completos ou de que levem a qualquer resultado.</li>
+      <li>Decisões tomadas a partir do conteúdo são de responsabilidade de quem as toma.</li>
+    </ul>
+    <h2>3. Propriedade intelectual</h2>
+    <p>O nome e a marca DealeGear pertencem ao seu titular. O uso do conteúdo segue a <a href="licenca.html">Licença de Uso</a>.</p>
+    <h2>4. Uso adequado</h2>
+    <p>Você se compromete a não usar o site para fins ilegais, a não tentar comprometer sua segurança ou disponibilidade e a não usar a marca de modo que sugira vínculo ou aprovação sem autorização.</p>
+    <h2>5. Links e serviços de terceiros</h2>
+    <p>O site contém links para serviços externos, como o GitHub. Esses serviços têm termos e políticas próprios, e a DealeGear não é responsável por eles.</p>
+    <h2>6. Disponibilidade e alterações</h2>
+    <p>O site e seu conteúdo podem ser alterados, suspensos ou removidos a qualquer momento. Estes termos também podem ser atualizados, e a data da última atualização fica no topo da página.</p>
+    <h2>7. Limitação de responsabilidade</h2>
+    <p>Nos limites permitidos pela legislação aplicável, o conteúdo é oferecido no estado em que se encontra, sem garantias, e a DealeGear não responde por danos decorrentes do seu uso.</p>
+    <h2>8. Lei aplicável</h2>
+    <p>Estes termos são regidos pela legislação brasileira.</p>
+
+  </main>
+  <footer>
+    <a href="termos.html">Termos de Uso</a><a href="privacidade.html">Privacidade</a><a href="licenca.html">Licença</a><a href="sitemap.html">Mapa da plataforma</a>
+  </footer>
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  try { var th = localStorage.getItem("theme"); if (th) root.setAttribute("data-theme", th); } catch (e) {}
+  document.getElementById("tema").addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var nw = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", nw);
+    try { localStorage.setItem("theme", nw); } catch (e) {}
+  });
+})();
+</script>
+<!-- MÉTRICAS: cole aqui o mesmo código de contador usado na página inicial. -->
+</body>
+</html>
