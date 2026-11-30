@@ -73,6 +73,7 @@ h2::before{content:"// ";font-family:var(--mono);color:var(--accent);font-weight
 .card p{margin:0;color:var(--muted);font-size:.95rem}
 .card .kind{font:.75rem var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
 .card .go{margin-top:auto;padding-top:.6rem;font-weight:600;font-size:.92rem;text-decoration:none;color:var(--accent)}
+div.card.pj .go{color:var(--muted)}
 a.card{text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
 a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
 .two{display:grid;gap:2rem;grid-template-columns:1fr 1fr}
@@ -114,10 +115,6 @@ footer a:hover{color:var(--text);text-decoration:underline}
 .prog{height:.4rem;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:.5rem}
 .prog span{display:block;height:100%;background:var(--accent);border-radius:99px}
 .phase{font:.75rem var(--mono);color:var(--muted)}
-.log{list-style:none;margin:0;padding:0;max-width:46rem}
-.log li{display:grid;grid-template-columns:8rem 1fr;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
-.log time{font:.85rem var(--mono);color:var(--accent)}
-@media (max-width:520px){.log li{grid-template-columns:1fr;gap:.2rem}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -159,22 +156,16 @@ footer a:hover{color:var(--text);text-decoration:underline}
     <p class="slogan" data-i18n="sp3">O segredo do sucesso é começar.</p>
   </div></section>
 
-  <section id="andamento" hidden><div class="wrap">
-    <h2 data-i18n="aT">Em andamento</h2>
-    <p class="sub" data-i18n="aSub">O que estou estudando e documentando no momento.</p>
-    <ul class="log" id="log"></ul>
-  </div></section>
-
   <section id="estudos"><div class="wrap">
     <h2 data-i18n="nEst">Estudos</h2>
     <p class="sub" data-i18n="estSub">Temas que pesquiso para desenvolver meus próprios projetos e que podem ser úteis para você. Os materiais de cada estudo ficam em um repositório no GitHub.</p>
     <div class="grid">
-      <a class="card" data-gh="estudo-validar-ideia" target="_blank" rel="noopener noreferrer"><span class="kind" data-i18n="draft">Rascunho</span><h3 data-i18n="s1t">Validar uma ideia antes de investir</h3><p data-i18n="s1d">Como testar se há demanda real com pequenos experimentos, antes de gastar tempo e dinheiro.</p><span class="go" data-i18n="mat">Ver materiais no GitHub →</span></a>
-      <a class="card" data-gh="estudo-conceito-prototipo" target="_blank" rel="noopener noreferrer"><span class="kind" data-i18n="soon">Em breve</span><h3 data-i18n="s2t">Do conceito ao protótipo</h3><p data-i18n="s2d">Como transformar uma ideia em um protótipo mínimo e aprender com ele.</p><span class="go" data-i18n="mat">Ver materiais no GitHub →</span></a>
-      <a class="card" data-gh="estudo-planejamento-enxuto" target="_blank" rel="noopener noreferrer"><span class="kind" data-i18n="soon">Em breve</span><h3 data-i18n="s3t">Planejamento enxuto</h3><p data-i18n="s3d">Escopo, etapas e riscos em um plano de uma página.</p><span class="go" data-i18n="mat">Ver materiais no GitHub →</span></a>
-      <a class="card" data-gh="estudo-custos-viabilidade" target="_blank" rel="noopener noreferrer"><span class="kind" data-i18n="soon">Em breve</span><h3 data-i18n="s4t">Custos e viabilidade</h3><p data-i18n="s4d">Como estimar custos, tempo e recursos de um projeto pequeno, sem ilusões.</p><span class="go" data-i18n="mat">Ver materiais no GitHub →</span></a>
-      <a class="card" data-gh="estudo-open-source-licencas" target="_blank" rel="noopener noreferrer"><span class="kind" data-i18n="soon">Em breve</span><h3 data-i18n="s5t">Open source e licenças</h3><p data-i18n="s5d">Quando e como abrir um projeto, e como escolher uma licença.</p><span class="go" data-i18n="mat">Ver materiais no GitHub →</span></a>
-      <a class="card" data-gh="estudo-ia-apoio-projeto" target="_blank" rel="noopener noreferrer"><span class="kind" data-i18n="soon">Em breve</span><h3 data-i18n="s6t">IA como apoio ao projeto</h3><p data-i18n="s6d">Onde a IA ajuda no dia a dia de um projeto e onde ainda é preciso julgamento humano.</p><span class="go" data-i18n="mat">Ver materiais no GitHub →</span></a>
+      <a class="card" data-gh="validar-ideia" target="_blank" rel="noopener noreferrer"><span class="kind" data-i18n="draft">Rascunho</span><h3 data-i18n="s1t">Validar uma ideia antes de investir</h3><p data-i18n="s1d">Como testar se há demanda real com pequenos experimentos, antes de gastar tempo e dinheiro.</p><span class="go" data-i18n="mat">Ver materiais no GitHub →</span></a>
+      <a class="card" data-gh="conceito-prototipo" target="_blank" rel="noopener noreferrer"><span class="kind" data-i18n="soon">Em breve</span><h3 data-i18n="s2t">Do conceito ao protótipo</h3><p data-i18n="s2d">Como transformar uma ideia em um protótipo mínimo e aprender com ele.</p><span class="go" data-i18n="mat">Ver materiais no GitHub →</span></a>
+      <a class="card" data-gh="planejamento-enxuto" target="_blank" rel="noopener noreferrer"><span class="kind" data-i18n="soon">Em breve</span><h3 data-i18n="s3t">Planejamento enxuto</h3><p data-i18n="s3d">Escopo, etapas e riscos em um plano de uma página.</p><span class="go" data-i18n="mat">Ver materiais no GitHub →</span></a>
+      <a class="card" data-gh="custos-viabilidade" target="_blank" rel="noopener noreferrer"><span class="kind" data-i18n="soon">Em breve</span><h3 data-i18n="s4t">Custos e viabilidade</h3><p data-i18n="s4d">Como estimar custos, tempo e recursos de um projeto pequeno, sem ilusões.</p><span class="go" data-i18n="mat">Ver materiais no GitHub →</span></a>
+      <a class="card" data-gh="open-source-licencas" target="_blank" rel="noopener noreferrer"><span class="kind" data-i18n="soon">Em breve</span><h3 data-i18n="s5t">Open source e licenças</h3><p data-i18n="s5d">Quando e como abrir um projeto, e como escolher uma licença.</p><span class="go" data-i18n="mat">Ver materiais no GitHub →</span></a>
+      <a class="card" data-gh="ia-apoio-projeto" target="_blank" rel="noopener noreferrer"><span class="kind" data-i18n="soon">Em breve</span><h3 data-i18n="s6t">IA como apoio ao projeto</h3><p data-i18n="s6d">Onde a IA ajuda no dia a dia de um projeto e onde ainda é preciso julgamento humano.</p><span class="go" data-i18n="mat">Ver materiais no GitHub →</span></a>
       
     </div>
   </div></section>
@@ -203,7 +194,7 @@ footer a:hover{color:var(--text);text-decoration:underline}
     <div class="grid">
       <a class="card" href="gearhub/index.html"><span class="kind" data-i18n="k1">Ferramenta</span><h3>GearHub</h3><p data-i18n="d1">Espaço para estruturar o seu projeto.</p><span class="go" data-i18n="open">Abrir →</span></a>
       <a class="card" href="gearstep/index.html"><span class="kind" data-i18n="k2">Formação</span><h3>GearStep</h3><p data-i18n="d2">Formação em projetos com a metodologia DealeGear.</p><span class="go" data-i18n="open">Abrir →</span></a>
-      <a class="card" href="gearspark/index.html"><span class="kind" data-i18n="k3">Ideias</span><h3>GearSpark</h3><p data-i18n="d3">Banco de ideias para inspirar o próximo projeto.</p><span class="go" data-i18n="open">Abrir →</span></a>
+      <a class="card" href="gearspark/index.html"><span class="kind" data-i18n="k3">Ideias</span><h3>GearSpark</h3><p data-i18n="d3">Escolha categoria e nível e receba ideias com um primeiro passo prático.</p><span class="go" data-i18n="open">Abrir →</span></a>
     </div>
   </div></section>
 </main>
@@ -211,7 +202,6 @@ footer a:hover{color:var(--text);text-decoration:underline}
 <footer><div class="wrap cols">
   <p>&copy; <span id="ano">2026</span> DealeGear – Brasil</p>
   <ul>
-    <li><a href="about.html" data-i18n="nSobre">Sobre</a></li>
     <li><a href="technotes/index.html" data-i18n="tn">Notas Técnicas</a></li>
     <li><a href="termos.html" data-i18n="fT">Termos de Uso</a></li>
     <li><a href="privacidade.html" data-i18n="fP">Privacidade</a></li>
@@ -231,7 +221,7 @@ var PROGRESSO = {
   "Conexa": 30,
   "Raiz Urbana": 30,
   "Mecanico Fantasma": 30,
-  "Aloi": 30,
+  "Aloi": 25,
   "Graviter": 30,
   "Ignis": 30,
   "Bosque das Frutíferas": 30,
@@ -239,19 +229,18 @@ var PROGRESSO = {
   "Viver é uma Arte": 30,
   "Fabr": 30
 };
-// Arquivo com as atualizações da seção "Em andamento" (fica na mesma pasta desta página).
 // Endereços provisórios: troque SEU-USUARIO pelo seu usuário do GitHub.
-var BASE_ESTUDOS = "https://github.com/SEU-USUARIO/";   // cada estudo = um repositório chamado "estudo-..."
-var BASE_PROJETOS = "https://SEU-USUARIO.github.io/";    // cada projeto = um site em /nome-do-projeto/
+var BASE_ESTUDOS = "https://github.com/SEU-USUARIO/SEU-USUARIO.github.io/tree/main/estudos/";   // cada estudo = uma pasta em /estudos/
+var BASE_PROJETOS = "projetos/";    // cada projeto = uma pasta em /projetos/nome-do-projeto/ com um index.html
+var PUBLICADOS = ["Aloi"];  // projetos que já têm página no ar; os demais aparecem como "Em breve"
 var LINKS_PROJETOS = {};  // exceções, ex.: { "Stairs": "https://stairs.exemplo.com" }
-var ATUALIZACOES = "atualizacoes.json";
 (function () {
-  var P = [{"n": "Stairs", "i": "img/stairs-capa.webp", "d": {"pt": "Suba os degraus do conhecimento e transforme suas ideias em projetos de sucesso", "en": "Climb the steps of knowledge and turn your ideas into successful projects", "es": "Sube los escalones del conocimiento y convierte tus ideas en proyectos exitosos"}, "f": 1, "s": "stairs"}, {"n": "DogZen", "i": "img/dogzen-capa.webp", "d": {"pt": "Casinha anti-ruído para cães, projetada para bem-estar, conforto e fácil replicação por makers e pesquisadores", "en": "Noise-reducing dog house designed for well-being, comfort, and easy replication by makers and researchers", "es": "Caseta anti-ruido para perros, diseñada para bienestar, comodidad y fácil replicación por creadores e investigadores"}, "f": 1, "s": "dogzen"}, {"n": "Conexa", "i": "img/conexa-capa.webp", "d": {"pt": "Pós-venda digital open source: atendimento via WhatsApp, gestão de redes, relatórios e automação para micro negócios", "en": "Open source digital after-sales: WhatsApp support, social media management, reports, and automation for micro businesses", "es": "Postventa digital open source: atención vía WhatsApp, gestión de redes, informes y automatización para microempresas"}, "f": 1, "s": "conexa"}, {"n": "Raiz Urbana", "i": "img/raiz_urbana_capa.webp", "d": {"pt": "Ensinando agricultura em ambientes urbanos, de forma simples e acessível para todos.", "en": "Teaching agriculture in urban environments, in a simple and accessible way for everyone", "es": "Enseñando agricultura en entornos urbanos, de forma sencilla y accesible para todos"}, "f": 1, "s": "raiz-urbana"}, {"n": "Mecanico Fantasma", "i": "img/mecanicofantasma-capa.webp", "d": {"pt": "Monitoramento e analise de sons mecânicos de veículos, identificando divergências e prevenindo falhas", "en": "Monitoring and analysis of vehicle mechanical sounds, identifying divergences and preventing failures", "es": "Monitoreo y análisis de sonidos mecánicos de vehículos, identificando divergencias y previniendo fallas"}, "f": 1, "s": "mecanico-fantasma"}, {"n": "Aloi", "i": "img/aloi-capa.webp", "d": {"pt": "Protótipo open source que simula a extração e análise de substâncias bioativas obtidas de plantas nativas brasileiras", "en": "Open-source prototype simulating extraction and analysis of bioactive compounds obtained from Brazilian native plants", "es": "Prototipo open source que simula la extracción y análisis de compuestos bioactivos obtenidos de plantas nativas brasileñas"}, "f": 1, "s": "aloi"}, {"n": "Graviter", "i": "img/graviter-capa.webp", "d": {"pt": "Bateria gravitacional que integra hidráulica, mecânica e energia solar para armazenar e liberar energia na ausência de solar", "en": "Gravitational battery that integrates hydraulics, mechanics, and solar energy to store and release power when sunlight is unavailable", "es": "Batería gravitacional que integra hidráulica, mecánica y energía solar para almacenar y liberar energía cuando no hay luz solar"}, "f": 0, "s": "graviter"}, {"n": "Ignis", "i": "img/ignis-capa.webp", "d": {"pt": "Concentrador óptico solar que leva luz do sol a edifícios, gerando calor para energia, aquecimento e processos industriais", "en": "Solar optical concentrator that directs sunlight into buildings, generating heat for energy, heating, and industrial processes", "es": "Concentrador óptico solar que dirige la luz del sol hacia edificios, generando calor para energía, calefacción y procesos industriales"}, "f": 0, "s": "ignis"}, {"n": "Bosque das Frutíferas", "i": "img/bosquedasfrutiferas-capa.webp", "d": {"pt": "Incentivando a conexão com a natureza nas grandes cidades, promovendo educação e elevando o bem-estar das pessoas.", "en": "Encouraging connection with nature in big cities, promoting education, and enhancing people's well-being", "es": "Fomentando la conexión con la naturaleza en las grandes ciudades, promoviendo la educación y elevando el bienestar de las personas"}, "f": 0, "s": "bosque-das-frutiferas"}, {"n": "MyHeart", "i": "img/myheart-capa.webp", "d": {"pt": "Simulador cardiácico com visualizações gráficas e ajustes para simular comportamentos anormais", "en": "Cardiac simulator with graphic visualizations and adjustments to simulate abnormal behaviors", "es": "Simulador cardíaco con visualizaciones gráficas y ajustes para simular comportamientos anormales"}, "f": 0, "s": "myheart"}, {"n": "Viver é uma Arte", "i": "img/viverarte-capa.webp", "d": {"pt": "Criação e exposição de arte a áreas carentes, proporcionando bem-estar e renda", "en": "Creation and exhibition of art in needy areas, providing well-being and income", "es": "Creación y exhibición de arte en áreas necesitadas, proporcionando bienestar e ingresos"}, "f": 0, "s": "viver-e-uma-arte"}, {"n": "Fabr", "i": "img/fabr-capa.webp", "d": {"pt": "Uma plataforma de fabricação colaborativa, onde pessoas combinam habilidades para criar algo novo", "en": "A collaborative manufacturing platform where people combine skills to create something new", "es": "Una plataforma de fabricación colaborativa donde las personas combinan habilidades para crear algo nuevo"}, "f": 0, "s": "fabr"}];
+  var P = [{"n": "Stairs", "i": "img/stairs-capa.webp", "d": {"pt": "Suba os degraus do conhecimento e transforme suas ideias em projetos de sucesso", "en": "Climb the steps of knowledge and turn your ideas into successful projects", "es": "Sube los escalones del conocimiento y convierte tus ideas en proyectos exitosos"}, "f": 1, "s": "stairs"}, {"n": "DogZen", "i": "img/dogzen-capa.webp", "d": {"pt": "Casinha anti-ruído para cães, projetada para bem-estar, conforto e fácil replicação por makers e pesquisadores", "en": "Noise-reducing dog house designed for well-being, comfort, and easy replication by makers and researchers", "es": "Caseta anti-ruido para perros, diseñada para bienestar, comodidad y fácil replicación por creadores e investigadores"}, "f": 1, "s": "dogzen"}, {"n": "Conexa", "i": "img/conexa-capa.webp", "d": {"pt": "Pós-venda digital open source: atendimento via WhatsApp, gestão de redes, relatórios e automação para micro negócios", "en": "Open source digital after-sales: WhatsApp support, social media management, reports, and automation for micro businesses", "es": "Postventa digital open source: atención vía WhatsApp, gestión de redes, informes y automatización para microempresas"}, "f": 1, "s": "conexa"}, {"n": "Raiz Urbana", "i": "img/raiz_urbana_capa.webp", "d": {"pt": "Ensinando agricultura em ambientes urbanos, de forma simples e acessível para todos.", "en": "Teaching agriculture in urban environments, in a simple and accessible way for everyone", "es": "Enseñando agricultura en entornos urbanos, de forma sencilla y accesible para todos"}, "f": 1, "s": "raiz-urbana"}, {"n": "Mecanico Fantasma", "i": "img/mecanicofantasma-capa.webp", "d": {"pt": "Monitoramento e analise de sons mecânicos de veículos, identificando divergências e prevenindo falhas", "en": "Monitoring and analysis of vehicle mechanical sounds, identifying divergences and preventing failures", "es": "Monitoreo y análisis de sonidos mecánicos de vehículos, identificando divergencias y previniendo fallas"}, "f": 1, "s": "mecanico-fantasma"}, {"n": "Aloi", "i": "img/aloi-capa.webp", "d": {"pt": "Conceito aberto para reunir e explorar, de forma educativa, o conhecimento sobre plantas nativas brasileiras e seus compostos.", "en": "Open concept to gather and explore, for educational purposes, knowledge about Brazilian native plants and their compounds.", "es": "Concepto abierto para reunir y explorar, con fines educativos, el conocimiento sobre plantas nativas brasileñas y sus compuestos."}, "f": 1, "s": "aloi"}, {"n": "Graviter", "i": "img/graviter-capa.webp", "d": {"pt": "Bateria gravitacional que integra hidráulica, mecânica e energia solar para armazenar e liberar energia na ausência de solar", "en": "Gravitational battery that integrates hydraulics, mechanics, and solar energy to store and release power when sunlight is unavailable", "es": "Batería gravitacional que integra hidráulica, mecánica y energía solar para almacenar y liberar energía cuando no hay luz solar"}, "f": 0, "s": "graviter"}, {"n": "Ignis", "i": "img/ignis-capa.webp", "d": {"pt": "Concentrador óptico solar que leva luz do sol a edifícios, gerando calor para energia, aquecimento e processos industriais", "en": "Solar optical concentrator that directs sunlight into buildings, generating heat for energy, heating, and industrial processes", "es": "Concentrador óptico solar que dirige la luz del sol hacia edificios, generando calor para energía, calefacción y procesos industriales"}, "f": 0, "s": "ignis"}, {"n": "Bosque das Frutíferas", "i": "img/bosquedasfrutiferas-capa.webp", "d": {"pt": "Incentivando a conexão com a natureza nas grandes cidades, promovendo educação e elevando o bem-estar das pessoas.", "en": "Encouraging connection with nature in big cities, promoting education, and enhancing people's well-being", "es": "Fomentando la conexión con la naturaleza en las grandes ciudades, promoviendo la educación y elevando el bienestar de las personas"}, "f": 0, "s": "bosque-das-frutiferas"}, {"n": "MyHeart", "i": "img/myheart-capa.webp", "d": {"pt": "Simulador cardiácico com visualizações gráficas e ajustes para simular comportamentos anormais", "en": "Cardiac simulator with graphic visualizations and adjustments to simulate abnormal behaviors", "es": "Simulador cardíaco con visualizaciones gráficas y ajustes para simular comportamientos anormales"}, "f": 0, "s": "myheart"}, {"n": "Viver é uma Arte", "i": "img/viverarte-capa.webp", "d": {"pt": "Criação e exposição de arte a áreas carentes, proporcionando bem-estar e renda", "en": "Creation and exhibition of art in needy areas, providing well-being and income", "es": "Creación y exhibición de arte en áreas necesitadas, proporcionando bienestar e ingresos"}, "f": 0, "s": "viver-e-uma-arte"}, {"n": "Fabr", "i": "img/fabr-capa.webp", "d": {"pt": "Uma plataforma de fabricação colaborativa, onde pessoas combinam habilidades para criar algo novo", "en": "A collaborative manufacturing platform where people combine skills to create something new", "es": "Una plataforma de fabricación colaborativa donde las personas combinan habilidades para crear algo nuevo"}, "f": 0, "s": "fabr"}];
   var D = {
-    pt: { prog: "Progresso do projeto", ph0: "Ideia", ph1: "Conceito documentado", ph2: "Simulado ou protótipo parcial", ph3: "Testado", ph4: "Funcional", doc: "Visitar projeto →", more: "Ver mais projetos", less: "Ver menos", title: "DealeGear – Estudos e ferramentas para quem quer começar um projeto" },
+    pt: { soon: "Em breve", prog: "Progresso do projeto", ph0: "Ideia", ph1: "Conceito documentado", ph2: "Simulado ou protótipo parcial", ph3: "Testado", ph4: "Funcional", doc: "Visitar projeto →", more: "Ver mais projetos", less: "Ver menos", title: "DealeGear – Estudos e ferramentas para quem quer começar um projeto" },
     en: {
       title: "DealeGear – Studies and tools for people starting a project",
-      doc: "Visit project →", more: "See more projects", less: "Show less", prog: "Project progress", ph0: "Idea", ph1: "Documented concept", ph2: "Simulated or partial prototype", ph3: "Tested", ph4: "Working", aT: "In progress", aSub: "What I’m studying and documenting right now.", draft: "Draft", mat: "View materials on GitHub →",
+      doc: "Visit project →", more: "See more projects", less: "Show less", prog: "Project progress", ph0: "Idea", ph1: "Documented concept", ph2: "Simulated or partial prototype", ph3: "Tested", ph4: "Working", draft: "Draft", mat: "View materials on GitHub →",
       skip: "Skip to content", nSobre: "About", nEst: "Studies", nProj: "Projects", nFerr: "Tools",   
       h1: "I study, build and share to help people who want to start something new.",
       lead: "DealeGear is my space for study and publishing: research, technical notes and tools for anyone who wants to build their own project, whether a hobby, extra income, a career move or a startup.",
@@ -268,7 +257,7 @@ var ATUALIZACOES = "atualizacoes.json";
       s6t: "AI as project support", s6d: "Where AI helps in day-to-day project work and where human judgment is still needed.",
       projSub: "Conceptual prototypes I have developed. Each one has its own site.",
       ferrSub: "Tools I built for people who want to move from idea to first step.",
-      k1: "Tool", k2: "Training", k3: "Ideas",  d1: "A space to structure your project.", d2: "Project training using the DealeGear methodology.", d3: "An idea bank to inspire your next project.",
+      k1: "Tool", k2: "Training", k3: "Ideas",  d1: "A space to structure your project.", d2: "Project training using the DealeGear methodology.", d3: "Pick a category and level and get ideas with a practical first step.",
       tn: "Technical Notes",  open: "Open →",
       mT: "Method", mSub: "The foundation of everything I publish: three stages, one at a time.",
       m1t: "Choose", m1d: "Define the type of project and the idea to work on. A simple decision is enough to move forward.",
@@ -281,7 +270,7 @@ var ATUALIZACOES = "atualizacoes.json";
     },
     es: {
       title: "DealeGear – Estudios y herramientas para quien quiere empezar un proyecto",
-      doc: "Visitar proyecto →", more: "Ver más proyectos", less: "Ver menos", prog: "Progreso del proyecto", ph0: "Idea", ph1: "Concepto documentado", ph2: "Simulado o prototipo parcial", ph3: "Probado", ph4: "Funcional", aT: "En curso", aSub: "Lo que estoy estudiando y documentando ahora.", draft: "Borrador", mat: "Ver materiales en GitHub →",
+      doc: "Visitar proyecto →", more: "Ver más proyectos", less: "Ver menos", prog: "Progreso del proyecto", ph0: "Idea", ph1: "Concepto documentado", ph2: "Simulado o prototipo parcial", ph3: "Probado", ph4: "Funcional", draft: "Borrador", mat: "Ver materiales en GitHub →",
       skip: "Saltar al contenido", nSobre: "Acerca de", nEst: "Estudios", nProj: "Proyectos", nFerr: "Herramientas",   
       h1: "Estudio, construyo y comparto para ayudar a quien quiere empezar algo nuevo.",
       lead: "DealeGear es mi espacio de estudio y publicación: investigaciones, notas técnicas y herramientas para quien quiere crear su propio proyecto, ya sea un pasatiempo, ingresos extra, una carrera o una startup.",
@@ -298,7 +287,7 @@ var ATUALIZACOES = "atualizacoes.json";
       s6t: "La IA como apoyo al proyecto", s6d: "Dónde ayuda la IA en el día a día de un proyecto y dónde sigue siendo necesario el criterio humano.",
       projSub: "Prototipos conceptuales que he desarrollado. Cada uno tiene su propio sitio.",
       ferrSub: "Herramientas que construí para quien quiere pasar de la idea al primer paso.",
-      k1: "Herramienta", k2: "Formación", k3: "Ideas",  d1: "Espacio para estructurar tu proyecto.", d2: "Formación en proyectos con la metodología DealeGear.", d3: "Banco de ideas para inspirar tu próximo proyecto.",
+      k1: "Herramienta", k2: "Formación", k3: "Ideas",  d1: "Espacio para estructurar tu proyecto.", d2: "Formación en proyectos con la metodología DealeGear.", d3: "Elige categoría y nivel y recibe ideas con un primer paso práctico.",
       tn: "Notas Técnicas",  open: "Abrir →",
       mT: "Método", mSub: "La base de todo lo que publico: tres etapas, una a la vez.",
       m1t: "Elige", m1d: "Define el tipo de proyecto y la idea a trabajar. Una decisión simple ya permite avanzar.",
@@ -313,7 +302,6 @@ var ATUALIZACOES = "atualizacoes.json";
   var lang = "pt", root = document.documentElement, open = false;
   var t = function (k) { return D[lang][k] || D.pt[k]; };
 
-  var U = [], LOC = { pt: "pt-BR", en: "en-US", es: "es" };
   function esc(x) { return String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function bar(n) {
     var v = Math.max(0, Math.min(100, Number(PROGRESSO[n]) || 0));
@@ -321,28 +309,13 @@ var ATUALIZACOES = "atualizacoes.json";
     return '<div class="prog" role="progressbar" aria-label="' + t("prog") + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + v + '"><span style="width:' + v + '%"></span></div>' +
       '<span class="phase">' + ph + " · " + v + "%</span>";
   }
-  function renderLog() {
-    var sec = document.getElementById("andamento");
-    var list = U.filter(function (u) { return u && u.data && u.texto; })
-      .sort(function (a, b) { return a.data < b.data ? 1 : -1; }).slice(0, 5);
-    sec.hidden = !list.length;
-    document.getElementById("log").innerHTML = list.map(function (u) {
-      var d = new Date(u.data + "T00:00:00");
-      var txt = isNaN(d) ? esc(u.data) : d.toLocaleDateString(LOC[lang], { day: "2-digit", month: "short", year: "numeric" });
-      return '<li><time datetime="' + esc(u.data) + '">' + txt + "</time><span>" + esc(u[lang] || u.texto) + "</span></li>";
-    }).join("");
-  }
-  function loadUpdates() {
-    if (!ATUALIZACOES || !window.fetch) return;
-    fetch(ATUALIZACOES, { cache: "no-cache" })
-      .then(function (r) { return r.ok ? r.json() : []; })
-      .then(function (a) { U = Array.isArray(a) ? a : []; renderLog(); })
-      .catch(function () {});
-  }
   function link(p) { return LINKS_PROJETOS[p.n] || (BASE_PROJETOS + p.s + "/"); }
   function card(p) {
-    return '<a class="card pj" href="' + esc(link(p)) + '"><img src="' + p.i + '" alt="" loading="lazy" onerror="this.remove()" />' +
-      '<h3>' + p.n + '</h3><p>' + p.d[lang] + '</p>' + bar(p.n) + '<span class="go">' + t("doc") + '</span></a>';
+    var on = PUBLICADOS.indexOf(p.n) > -1 || !!LINKS_PROJETOS[p.n];
+    return (on ? '<a class="card pj" href="' + esc(link(p)) + '">' : '<div class="card pj">') +
+      '<img src="' + p.i + '" alt="" loading="lazy" onerror="this.remove()" />' +
+      '<h3>' + p.n + '</h3><p>' + p.d[lang] + '</p>' + bar(p.n) +
+      '<span class="go">' + (on ? t("doc") : t("soon")) + '</span>' + (on ? '</a>' : '</div>');
   }
   function projects() {
     document.getElementById("pjMain").innerHTML = P.filter(function (p) { return p.f; }).map(card).join("");
@@ -359,7 +332,6 @@ var ATUALIZACOES = "atualizacoes.json";
       el.textContent = l === "pt" ? el.getAttribute("data-pt") : (D[l][el.getAttribute("data-i18n")] || el.getAttribute("data-pt"));
     });
     projects();
-    renderLog();
     document.getElementById("lang").value = l;
     try { localStorage.setItem("language", l); } catch (e) {}
   }
@@ -369,7 +341,6 @@ var ATUALIZACOES = "atualizacoes.json";
   if (theme) root.setAttribute("data-theme", theme);
   var nav = (navigator.language || "pt").slice(0, 2);
   apply(D[saved] ? saved : (D[nav] ? nav : "pt"));
-  loadUpdates();
   document.querySelectorAll("[data-gh]").forEach(function (a) { a.href = BASE_ESTUDOS + a.getAttribute("data-gh"); });
 
   document.getElementById("lang").addEventListener("change", function (e) { apply(e.target.value); });

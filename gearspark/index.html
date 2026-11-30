@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GearSpark – Banco de ideias para começar um projeto</title>
+<meta name="description" content="Escolha uma categoria e um nível de dificuldade e receba ideias de projeto com um primeiro passo prático: hobby, carreira, renda extra ou startup." />
+<link rel="icon" type="image/webp" href="../img/favicon/dealegear-fav.webp" />
+<style>
+:root{
+  --bg:#f7f7f4; --card:#fff; --text:#14181f; --muted:#566070; --line:#d9dbd4;
+  --accent:#0b6e4f; --on-accent:#fff; --soft:#e9efe9;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1116; --card:#151a21; --text:#e6e8eb; --muted:#9aa4b2; --line:#262c36;
+    --accent:#4ade9b; --on-accent:#04210f; --soft:#14211b; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1116; --card:#151a21; --text:#e6e8eb; --muted:#9aa4b2; --line:#262c36;
+  --accent:#4ade9b; --on-accent:#04210f; --soft:#14211b; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:1.02rem/1.65 var(--sans)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.skip{position:absolute;left:1rem;top:-4rem;background:var(--card);padding:.5rem 1rem;border-radius:.5rem;z-index:50}
+.skip:focus{top:1rem}
+header{border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:3.5rem}
+.bar a{text-decoration:none;font:600 .95rem var(--mono);color:var(--text)}
+.icon-btn{background:none;border:1px solid var(--line);color:var(--text);border-radius:.5rem;padding:.4rem .7rem;font:inherit;font-size:.9rem;cursor:pointer}
+.hero{padding:3rem 0 1.5rem}
+.eyebrow{font:.85rem var(--mono);color:var(--accent);margin:0 0 .75rem}
+h1{font-size:clamp(2rem,5.5vw,3rem);line-height:1.1;letter-spacing:-.03em;margin:0 0 1rem}
+.lead{font-size:1.1rem;color:var(--muted);max-width:40rem;margin:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:.9rem;padding:1.25rem;margin:1.5rem 0;display:grid;gap:1.25rem}
+.panel label,.panel .lbl{display:block;font:.75rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.45rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{background:none;border:1px solid var(--line);color:var(--text);border-radius:99px;padding:.4rem 1rem;font:inherit;font-size:.95rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:.5rem;padding:.5rem .7rem;min-width:13rem}
+.row{display:flex;flex-wrap:wrap;gap:1.25rem;align-items:flex-end}
+.hint{font-size:.88rem;color:var(--muted);margin:.4rem 0 0}
+.btn{display:inline-block;font:inherit;font-weight:600;padding:.6rem 1.2rem;border-radius:.55rem;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.count{font:.85rem var(--mono);color:var(--muted);margin:1.5rem 0 .75rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.8rem;padding:1.1rem;display:flex;flex-direction:column;gap:.5rem}
+.card h3{margin:0;font-size:1.1rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.tag{font:.72rem var(--mono);border:1px solid var(--line);border-radius:99px;padding:.1rem .6rem;color:var(--muted)}
+.tag.cat{color:var(--accent);border-color:var(--accent)}
+.card .btn{align-self:flex-start;text-decoration:none;font-size:.92rem;padding:.45rem 1.1rem}
+.step{margin-top:auto;background:var(--soft);border-radius:.6rem;padding:.7rem .9rem;font-size:.92rem}
+.step b{display:block;font:.72rem var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.15rem}
+#sorteio .card{border-color:var(--accent);max-width:34rem}
+.note{font-size:.88rem;color:var(--muted);margin-top:2rem}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding:1.5rem 0 3rem;color:var(--muted);font-size:.9rem}
+footer a{margin-right:1rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header><div class="wrap bar">
+  <a id="voltar" href="#">← DealeGear</a>
+  <button class="icon-btn" id="tema" type="button" aria-label="Alternar tema">◐</button>
+</div></header>
+
+<main id="conteudo"><div class="wrap">
+  <section class="hero">
+    <p class="eyebrow">~/ gearspark</p>
+    <h1>Ideias para começar um projeto</h1>
+    <p class="lead">Escolha uma categoria e um nível de dificuldade. Cada ideia vem com um primeiro passo que você pode dar ainda esta semana.</p>
+  </section>
+
+  <div class="panel">
+    <div>
+      <span class="lbl" id="lblCat">Categoria</span>
+      <div class="chips" id="chips" role="group" aria-labelledby="lblCat"></div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="nivel">Dificuldade</label>
+        <select id="nivel"></select>
+        <p class="hint" id="dica"></p>
+      </div>
+      <button class="btn" id="sortear" type="button">Sugerir uma ideia</button>
+    </div>
+  </div>
+
+  <div id="sorteio" aria-live="polite"></div>
+  <p class="count" id="contagem"></p>
+  <div class="grid" id="lista"></div>
+  <p class="note">Sugestões gerais para inspirar e organizar o início de um projeto. Não são consultoria financeira, jurídica ou profissional e não garantem resultado.</p>
+</div></main>
+
+<footer><div class="wrap" id="rodape"></div></footer>
+
+<script>
+// ===================================================================
+// EDITE AQUI: endereço da página inicial e a lista de ideias.
+// Cada ideia: c = categoria, n = nível (1, 2 ou 3), t = título,
+// d = descrição curta, p = primeiro passo prático.
+// ===================================================================
+var HOME = "../";   // página inicial (caminho relativo, não precisa mudar)
+// Endereço do GearHub. O botão "Criar" abre o GearHub levando a ideia escolhida.
+var GEARHUB = "../gearhub/";
+
+var CATEGORIAS = { hobby: "Hobby", carreira: "Carreira", renda: "Renda extra", startup: "Startup" };
+var NIVEIS = {
+  1: { nome: "Iniciante", dica: "Dá para começar hoje, com pouco ou nenhum custo." },
+  2: { nome: "Intermediário", dica: "Exige algumas semanas e aprender algo novo." },
+  3: { nome: "Avançado", dica: "Exige meses de dedicação ou conhecimentos específicos." }
+};
+
+var IDEIAS = [
+  { c: "hobby", n: 1, t: "Horta em vasos", d: "Cultivar temperos ou hortaliças em vasos, na varanda ou na janela.", p: "Escolha uma erva fácil, como manjericão ou cebolinha, e plante em um vaso com furo no fundo." },
+  { c: "hobby", n: 1, t: "Diário fotográfico de um lugar", d: "Fotografar o mesmo lugar toda semana por alguns meses e ver como ele muda.", p: "Escolha o lugar e tire a primeira foto, sempre do mesmo ponto, ainda esta semana." },
+  { c: "hobby", n: 2, t: "Estação meteorológica caseira", d: "Montar sensores simples de temperatura e umidade e registrar os dados ao longo do tempo.", p: "Pesquise placas como Arduino e ESP32 e escolha um sensor de temperatura e umidade." },
+  { c: "hobby", n: 2, t: "Marcenaria com reaproveitamento", d: "Construir uma peça simples, como uma prateleira, com madeira reaproveitada.", p: "Desenhe a peça com as medidas e liste as ferramentas que você já tem." },
+  { c: "hobby", n: 3, t: "Robô seguidor de linha", d: "Projetar e programar um pequeno robô que segue uma linha desenhada no chão.", p: "Defina os componentes (motores, sensores e bateria) e desenhe o diagrama de ligação." },
+  { c: "hobby", n: 3, t: "Peças funcionais em impressão 3D", d: "Modelar e imprimir peças para consertar ou melhorar objetos de casa.", p: "Aprenda a modelar uma peça simples em um programa gratuito de modelagem 3D." },
+
+  { c: "carreira", n: 1, t: "Mapa de habilidades", d: "Comparar o que você sabe fazer com o que as vagas da área desejada pedem.", p: "Escolha 5 vagas da área de interesse e anote as habilidades que se repetem." },
+  { c: "carreira", n: 1, t: "Conversas de descoberta", d: "Conversar com pessoas que já trabalham na área em que você quer entrar.", p: "Liste 3 pessoas que você pode procurar e escreva uma mensagem curta de apresentação." },
+  { c: "carreira", n: 2, t: "Portfólio com um projeto real", d: "Criar um projeto pequeno que mostre sua habilidade na prática.", p: "Escolha um problema pequeno da área e defina o que o projeto vai entregar." },
+  { c: "carreira", n: 2, t: "Plano de estudos de 90 dias", d: "Montar um cronograma com metas semanais para aprender uma habilidade nova.", p: "Defina uma meta que dê para medir na primeira semana, como concluir um módulo." },
+  { c: "carreira", n: 3, t: "Contribuir com código aberto", d: "Na área de tecnologia, participar de um projeto aberto para ganhar experiência.", p: "Procure projetos com tarefas indicadas para iniciantes e leia o guia de contribuição." },
+  { c: "carreira", n: 3, t: "Projeto-ponte para outra área", d: "Criar um projeto que una a sua experiência atual com a área nova.", p: "Escreva em uma página o que você já domina e como isso aparece na área nova." },
+
+  { c: "renda", n: 1, t: "Vender o que você não usa", d: "Organizar e anunciar objetos em bom estado que estão parados em casa.", p: "Separe 5 itens, fotografe com boa luz e pesquise o preço de itens parecidos." },
+  { c: "renda", n: 1, t: "Testar um serviço com conhecidos", d: "Oferecer algo que você já sabe fazer a pessoas próximas, para aprender com o processo.", p: "Escreva em uma frase o que você oferece, para quem e quanto tempo de trabalho leva." },
+  { c: "renda", n: 2, t: "Material digital simples", d: "Criar uma planilha, um guia ou um modelo útil a partir do que você domina.", p: "Liste 3 dúvidas que as pessoas costumam te fazer sobre o seu assunto e escolha uma para resolver." },
+  { c: "renda", n: 2, t: "Artesanato sob encomenda", d: "Produzir peças em pequena escala, a partir de pedidos.", p: "Faça uma peça-modelo, calcule o custo de material e de tempo e compare com peças parecidas." },
+  { c: "renda", n: 3, t: "Serviço recorrente para pequenos negócios", d: "Oferecer um serviço mensal, como organização de dados, conteúdo ou suporte, a negócios locais.", p: "Escolha um tipo de negócio e pergunte a duas pessoas dele que tarefa elas evitam fazer." },
+  { c: "renda", n: 3, t: "Oficina ao vivo", d: "Ensinar uma habilidade em encontros curtos, presenciais ou on-line.", p: "Defina o que o aluno saberá fazer ao final e teste a aula com 3 pessoas." },
+
+  { c: "startup", n: 1, t: "Entrevistas com o público", d: "Conversar com pessoas que têm o problema que você quer resolver.", p: "Escreva a pergunta central e a lista de 5 pessoas que você vai entrevistar." },
+  { c: "startup", n: 1, t: "Mapa do problema", d: "Descrever o problema, quem o tem e como ele é resolvido hoje.", p: "Preencha uma página: quem tem o problema, o que tenta hoje e onde falha." },
+  { c: "startup", n: 2, t: "Página de teste de interesse", d: "Criar uma página simples que descreve a ideia e mede o interesse real.", p: "Escreva o título e a promessa da página e defina o que vai contar como interesse." },
+  { c: "startup", n: 2, t: "Protótipo de baixa fidelidade", d: "Desenhar as telas ou o fluxo do produto em papel ou em uma ferramenta de desenho.", p: "Desenhe os 3 passos principais que o usuário faria e mostre a duas pessoas." },
+  { c: "startup", n: 3, t: "Produto mínimo viável (MVP)", d: "Construir a menor versão do produto que já resolva o problema central.", p: "Liste todas as funções que você imaginou e corte até sobrar só a essencial." },
+  { c: "startup", n: 3, t: "Modelo de custos e viabilidade", d: "Estimar custos, receitas possíveis e quantos clientes seriam necessários.", p: "Liste os custos do primeiro mês, usando números reais e marcando o que é estimativa." }
+];
+
+(function () {
+  var root = document.documentElement;
+  var cat = "todas", niv = "0", atual = null;
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (x) { return String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
+  var bolinhas = function (n) { return "●●●".slice(0, n) + "○○○".slice(0, 3 - n); };
+
+  try { var th = localStorage.getItem("theme"); if (th) root.setAttribute("data-theme", th); } catch (e) {}
+  var q = new URLSearchParams(location.search);
+  if (CATEGORIAS[q.get("categoria")]) cat = q.get("categoria");
+  if (NIVEIS[q.get("nivel")]) niv = q.get("nivel");
+
+  $("voltar").href = HOME;
+  $("rodape").innerHTML = "<p>Conteúdo informativo, sem fins lucrativos.</p><a href=\"" + HOME + "termos.html\">Termos de Uso</a><a href=\"" + HOME + "privacidade.html\">Privacidade</a><a href=\"" + HOME + "licenca.html\">Licença</a>";
+
+  // controles
+  var chips = [["todas", "Todas"]].concat(Object.keys(CATEGORIAS).map(function (k) { return [k, CATEGORIAS[k]]; }));
+  $("chips").innerHTML = chips.map(function (c) { return "<button type=\"button\" class=\"chip\" data-c=\"" + c[0] + "\" aria-pressed=\"false\">" + c[1] + "</button>"; }).join("");
+  $("nivel").innerHTML = "<option value=\"0\">Todos os níveis</option>" + Object.keys(NIVEIS).map(function (k) { return "<option value=\"" + k + "\">" + NIVEIS[k].nome + "</option>"; }).join("");
+
+  function filtradas() { return IDEIAS.filter(function (i) { return (cat === "todas" || i.c === cat) && (niv === "0" || String(i.n) === niv); }); }
+  function slug(x) { return x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  function criarUrl(i) {
+    return GEARHUB + "?" + new URLSearchParams({ id: slug(i.t), c: i.c, n: i.n, t: i.t, d: i.d, p: i.p }).toString();
+  }
+  function card(i) {
+    return "<article class=\"card\"><div class=\"tags\"><span class=\"tag cat\">" + esc(CATEGORIAS[i.c]) + "</span><span class=\"tag\">" + bolinhas(i.n) + " " + esc(NIVEIS[i.n].nome) + "</span></div>" +
+      "<h3>" + esc(i.t) + "</h3><p>" + esc(i.d) + "</p><div class=\"step\"><b>Primeiro passo</b>" + esc(i.p) + "</div><a class=\"btn\" href=\"" + esc(criarUrl(i)) + "\">Criar</a></article>";
+  }
+  function render() {
+    document.querySelectorAll(".chip").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-c") === cat ? "true" : "false"); });
+    $("nivel").value = niv;
+    $("dica").textContent = niv === "0" ? "" : NIVEIS[niv].dica;
+    var l = filtradas();
+    $("contagem").textContent = l.length + (l.length === 1 ? " ideia" : " ideias");
+    $("lista").innerHTML = l.map(card).join("");
+    $("sorteio").innerHTML = "";
+    atual = null;
+  }
+
+  $("chips").addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (b) { cat = b.getAttribute("data-c"); render(); } });
+  $("nivel").addEventListener("change", function (e) { niv = e.target.value; render(); });
+  $("sortear").addEventListener("click", function () {
+    var l = filtradas(); if (!l.length) return;
+    var pool = l.length > 1 ? l.filter(function (i) { return i !== atual; }) : l;
+    atual = pool[Math.floor(Math.random() * pool.length)];
+    $("sorteio").innerHTML = "<p class=\"count\">Sugestão para você</p>" + card(atual);
+  });
+  $("tema").addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var nw = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", nw);
+    try { localStorage.setItem("theme", nw); } catch (e) {}
+  });
+  render();
+})();
+</script>
+<!-- MÉTRICAS: cole aqui o mesmo código de contador usado na página inicial. -->
+</body>
+</html>

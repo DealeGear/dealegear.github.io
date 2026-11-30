@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Ao copiar este arquivo para outro projeto, troque também o título e a descrição abaixo. -->
+<title>Aloi – DealeGear</title>
+<meta name="description" content="Aloi: conceito aberto para reunir e explorar, de forma educativa, o conhecimento sobre plantas nativas brasileiras." />
+<link rel="icon" type="image/webp" href="../../img/favicon/dealegear-fav.webp" />
+<style>
+:root{
+  --bg:#f7f7f4; --card:#fff; --text:#14181f; --muted:#566070; --line:#d9dbd4;
+  --accent:#0b6e4f; --on-accent:#fff; --soft:#e9efe9;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1116; --card:#151a21; --text:#e6e8eb; --muted:#9aa4b2; --line:#262c36;
+    --accent:#4ade9b; --on-accent:#04210f; --soft:#14211b; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1116; --card:#151a21; --text:#e6e8eb; --muted:#9aa4b2; --line:#262c36;
+  --accent:#4ade9b; --on-accent:#04210f; --soft:#14211b; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--text);font:1.02rem/1.7 var(--sans)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.skip{position:absolute;left:1rem;top:-4rem;background:var(--card);padding:.5rem 1rem;border-radius:.5rem;z-index:50}
+.skip:focus{top:1rem}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:3.5rem;gap:1rem}
+.bar a{text-decoration:none;font:600 .95rem var(--mono);color:var(--text)}
+.tools{display:flex;gap:.5rem}
+.icon-btn{background:none;border:1px solid var(--line);color:var(--text);border-radius:.5rem;padding:.35rem .6rem;font:inherit;font-size:.85rem;cursor:pointer}
+.hero{padding:3.5rem 0 2rem;display:grid;gap:2rem;grid-template-columns:1.2fr 1fr;align-items:center}
+@media (max-width:820px){.hero{grid-template-columns:1fr}}
+.eyebrow{font:.85rem var(--mono);color:var(--accent);margin:0 0 .75rem}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.1;letter-spacing:-.03em;margin:0 0 1rem}
+.lead{font-size:1.15rem;color:var(--muted);margin:0 0 1.5rem}
+.hero img{width:100%;border-radius:.9rem;border:1px solid var(--line);aspect-ratio:4/3;object-fit:cover}
+.prog{height:.45rem;background:var(--soft);border-radius:99px;overflow:hidden;max-width:22rem}
+.prog span{display:block;height:100%;background:var(--accent);border-radius:99px}
+.phase{display:block;font:.8rem var(--mono);color:var(--muted);margin:.4rem 0 1rem}
+.btn{display:inline-block;text-decoration:none;font-weight:600;padding:.6rem 1.1rem;border-radius:.55rem;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);margin-right:.5rem}
+.btn.ghost{background:none;color:var(--text);border-color:var(--line)}
+.layout{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:3rem;padding:1rem 0 3rem;border-top:1px solid var(--line)}
+@media (max-width:900px){.layout{grid-template-columns:1fr}aside{display:none}}
+aside nav{position:sticky;top:5rem;display:grid;gap:.1rem;font-size:.92rem;padding-top:1.5rem}
+aside p{font:.75rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:0 0 .5rem}
+aside a{text-decoration:none;color:var(--muted);padding:.3rem .75rem;border-left:2px solid var(--line)}
+aside a:hover{color:var(--text)}
+aside a.on{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+article{max-width:44rem}
+article section{padding-top:2.5rem}
+h2{font-size:1.45rem;letter-spacing:-.02em;margin:0 0 .75rem}
+h2::before{content:"// ";font-family:var(--mono);color:var(--accent);font-weight:400}
+.steps{counter-reset:s;display:grid;gap:.9rem;padding:0;list-style:none;margin:0}
+.steps li{counter-increment:s;background:var(--soft);border-radius:.8rem;padding:1rem 1.25rem}
+.steps li::before{content:"0" counter(s);font:700 .85rem var(--mono);color:var(--accent)}
+.steps strong{display:block;margin:.1rem 0 .2rem}
+.steps span{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:.6rem .5rem;border-bottom:1px solid var(--line)}
+th{font:.75rem var(--mono);color:var(--muted);text-transform:uppercase}
+.st{font:.8rem var(--mono);white-space:nowrap}
+.st.feito{color:var(--accent)}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.8rem;padding:1rem;display:flex;flex-direction:column;gap:.25rem}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:.5rem;margin-bottom:.3rem;background:var(--soft)}
+.card h3{margin:0;font-size:1.05rem}
+.card em{font-size:.85rem;color:var(--muted)}
+.card p{margin:.2rem 0 0;color:var(--muted);font-size:.92rem}
+.callout{background:var(--soft);border-radius:.8rem;padding:1rem 1.25rem}
+ul.check{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+ul.check li{padding-left:1.5rem;position:relative}
+ul.check li::before{content:"→";position:absolute;left:0;color:var(--accent);font-family:var(--mono)}
+.note{font-size:.9rem;color:var(--muted)}
+dt{font-weight:700;margin-top:.8rem}
+dd{margin:0;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:1.5rem 0 3rem;color:var(--muted);font-size:.9rem}
+footer a{margin-right:1rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header><div class="wrap bar">
+  <a id="voltar" href="#"></a>
+  <div class="tools">
+    <select class="icon-btn" id="lang" aria-label="Idioma / Language" hidden><option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option></select>
+    <button class="icon-btn" id="tema" type="button" aria-label="Tema">◐</button>
+  </div>
+</div></header>
+<main id="conteudo"><div class="wrap">
+  <section class="hero" id="topo"></section>
+  <div class="layout"><aside><nav id="toc" aria-label="Índice"></nav></aside><article id="doc"></article></div>
+</div></main>
+<footer><div class="wrap" id="rodape"></div></footer>
+<noscript><p class="wrap">Ative o JavaScript para ver esta página.</p></noscript>
+
+<script>
+// =====================================================================
+// EDITE AQUI: o conteúdo deste projeto. Para criar outro projeto, copie
+// este arquivo e troque apenas este bloco (e o título/descrição acima).
+// =====================================================================
+var PROJETO = {
+  nome: "Aloi",
+  progresso: 25,                      // 0 a 100 (mesmas faixas da página inicial)
+  atualizado: "2026-11-30",           // AAAA-MM-DD
+  home: "../../",                    // página inicial (caminho relativo, não precisa mudar)
+  repo: "",                          // link opcional para os materiais no GitHub; "" esconde o botão
+  imagem: "img/capa.jpg",             // deixe "" se não houver
+  // Idiomas: só aparecem no seletor os que tiverem conteúdo aqui (pt, en, es).
+  pt: {
+    frase: "Um conceito aberto para reunir e explorar, de forma educativa, o conhecimento sobre plantas nativas brasileiras e seus compostos.",
+    problema: [
+      "O Brasil tem uma das maiores biodiversidades do planeta, e muitas plantas nativas têm uso tradicional e interesse científico. Mas as informações sobre elas estão espalhadas em artigos, farmacopeias e saberes locais, e nem sempre são fáceis de encontrar ou de interpretar para quem está começando.",
+      "Falta uma porta de entrada simples, aberta e honesta sobre o que já se sabe, o que ainda é incerto e quais cuidados legais e de segurança envolvem o tema."
+    ],
+    como: [
+      { t: "Escolher uma planta", d: "Selecionar uma espécie nativa de uma lista curada." },
+      { t: "Ler o que a literatura diz", d: "Ver os compostos descritos, os usos tradicionais e o nível de evidência, sempre com a fonte." },
+      { t: "Entender os limites", d: "Ver riscos, regras legais e o que ainda não se sabe sobre aquela planta." }
+    ],
+    comoNota: "Descrição do funcionamento planejado. Ainda não existe software.",
+    existe: [
+      { i: "Texto de apresentação do conceito", s: "feito" },
+      { i: "Seleção inicial de seis plantas", s: "feito" },
+      { i: "Revisão da literatura de cada planta", s: "planejado" },
+      { i: "Validação do conteúdo por especialista", s: "planejado" },
+      { i: "Escopo e telas de um primeiro protótipo de software", s: "planejado" }
+    ],
+    base: [
+      "Plantas produzem uma grande variedade de substâncias, e algumas têm efeito biológico: são os compostos bioativos. Um exemplo conhecido é a pilocarpina, obtida de plantas do gênero Pilocarpus, os jaborandis, e usada em alguns medicamentos.",
+      "Do uso tradicional à evidência científica há um longo caminho: estudos de laboratório, em animais e em pessoas, além de controle de qualidade e de segurança. Por isso o Aloi trataria cada planta com o nível de evidência disponível, e não apenas com o que se diz popularmente.",
+      "O acesso ao patrimônio genético e ao conhecimento tradicional associado é regulado no Brasil (Lei nº 13.123/2015), o que faz parte da fundamentação do projeto."
+    ],
+    galeria: { titulo: "Plantas do estudo inicial", itens: [
+      { n: "Copaíba", s: "Copaifera langsdorffii", img: "img/capaiba.jpg", d: "Uso tradicional registrado; evidências a revisar." },
+      { n: "Pata-de-vaca", s: "Bauhinia forficata", img: "img/pata.jpg", d: "Uso tradicional registrado; evidências a revisar." },
+      { n: "Jaborandi", s: "Pilocarpus pennatifolius", img: "img/jaborandi.jpg", d: "Gênero de onde se obtém a pilocarpina, usada em medicamentos." },
+      { n: "Carqueja", s: "Baccharis trimera", img: "img/carqueja.jpg", d: "Uso tradicional registrado; evidências a revisar." },
+      { n: "Guaraná", s: "Paullinia cupana", img: "img/guarana.jpg", d: "Contém cafeína e é amplamente consumido." },
+      { n: "Catuaba", s: "Trichilia catigua", img: "img/catuaba.jpg", d: "Uso tradicional registrado; evidências a revisar." }
+    ] },
+    aplic: [
+      { t: "Educação", d: "Apoio a aulas e a estudos autônomos sobre botânica e biodiversidade." },
+      { t: "Organização do conhecimento", d: "Reunir fontes e níveis de evidência em um só lugar." },
+      { t: "Divulgação científica", d: "Explicar com clareza o que se sabe e o que não se sabe." }
+    ],
+    riscos: [
+      "É um conceito: não há produto, protótipo nem validação científica.",
+      "O conteúdo é informativo e não substitui orientação médica ou farmacêutica. Plantas medicinais podem causar efeitos adversos e interagir com medicamentos.",
+      "A coleta de plantas na natureza pode exigir autorização, e algumas espécies são protegidas.",
+      "Pesquisa ou desenvolvimento com patrimônio genético e conhecimento tradicional associado pode exigir cadastro no SisGen (Lei nº 13.123/2015). Confirme as regras vigentes antes de qualquer atividade.",
+      "As informações de cada planta precisam de revisão por especialista antes de serem publicadas como referência."
+    ],
+    prox: [
+      "Revisar a literatura de cada planta e registrar o nível de evidência.",
+      "Validar o conteúdo com um especialista em botânica ou farmacognosia.",
+      "Definir o escopo de um primeiro protótipo de software (telas e dados).",
+      "Publicar os materiais no repositório sob licença aberta."
+    ],
+    fontes: [
+      "Lei nº 13.123, de 20 de maio de 2015 (Marco Legal da Biodiversidade).",
+      "SisGen – Sistema Nacional de Gestão do Patrimônio Genético e do Conhecimento Tradicional Associado.",
+      "Farmacopeia Brasileira e Formulário de Fitoterápicos da Farmacopeia Brasileira (Anvisa)."
+    ],
+    fontesNota: "Lista inicial de fontes a consultar. Complemente com artigos revisados por pares sobre cada planta.",
+    glos: [
+      { t: "Composto bioativo", d: "Substância com efeito biológico em organismos vivos." },
+      { t: "Patrimônio genético", d: "Informação de origem genética de espécies, incluindo substâncias do metabolismo desses organismos, conforme a Lei nº 13.123/2015." },
+      { t: "Conhecimento tradicional associado", d: "Informação ou prática de populações e comunidades tradicionais sobre as propriedades ou os usos do patrimônio genético." },
+      { t: "Fitoterápico", d: "Medicamento obtido de matéria-prima vegetal, com eficácia e segurança validadas e regulado pela Anvisa." }
+    ]
+  }
+};
+
+var UI = {
+  pt: { voltar: "← DealeGear", proj: "projeto", prog: "Progresso do projeto", ph0: "Ideia", ph1: "Conceito documentado", ph2: "Simulado ou protótipo parcial", ph3: "Testado", ph4: "Funcional",
+        upd: "Atualizado em", repo: "Repositório", toc: "Nesta página", problema: "O problema", como: "Como a ideia funcionaria", existe: "O que existe hoje",
+        base: "Fundamentação", aplic: "Aplicações possíveis", riscos: "Riscos e responsabilidade", prox: "Próximos passos", fontes: "Fontes", glos: "Glossário",
+        item: "Item", status: "Situação", feito: "● feito", andamento: "◐ em andamento", planejado: "○ planejado",
+        aviso: "Conteúdo informativo, sem fins lucrativos. Não constitui orientação médica, financeira ou jurídica.", termos: "Termos de Uso", priv: "Privacidade", lic: "Licença" },
+  en: { voltar: "← DealeGear", proj: "project", prog: "Project progress", ph0: "Idea", ph1: "Documented concept", ph2: "Simulated or partial prototype", ph3: "Tested", ph4: "Working",
+        upd: "Updated on", repo: "Repository", toc: "On this page", problema: "The problem", como: "How the idea would work", existe: "What exists today",
+        base: "Background", aplic: "Possible uses", riscos: "Risks and responsibility", prox: "Next steps", fontes: "Sources", glos: "Glossary",
+        item: "Item", status: "Status", feito: "● done", andamento: "◐ in progress", planejado: "○ planned",
+        aviso: "Informational, non-profit content. Not medical, financial or legal advice.", termos: "Terms of Use", priv: "Privacy", lic: "License" },
+  es: { voltar: "← DealeGear", proj: "proyecto", prog: "Progreso del proyecto", ph0: "Idea", ph1: "Concepto documentado", ph2: "Simulado o prototipo parcial", ph3: "Probado", ph4: "Funcional",
+        upd: "Actualizado el", repo: "Repositorio", toc: "En esta página", problema: "El problema", como: "Cómo funcionaría la idea", existe: "Qué existe hoy",
+        base: "Fundamentación", aplic: "Usos posibles", riscos: "Riesgos y responsabilidad", prox: "Próximos pasos", fontes: "Fuentes", glos: "Glosario",
+        item: "Elemento", status: "Estado", feito: "● hecho", andamento: "◐ en curso", planejado: "○ planificado",
+        aviso: "Contenido informativo, sin fines de lucro. No constituye orientación médica, financiera ni jurídica.", termos: "Términos de Uso", priv: "Privacidad", lic: "Licencia" }
+};
+
+(function () {
+  var P = PROJETO, root = document.documentElement;
+  var langs = ["pt", "en", "es"].filter(function (l) { return P[l]; });
+  var lang = langs[0], LOC = { pt: "pt-BR", en: "en-US", es: "es" };
+  try {
+    var sv = localStorage.getItem("language"); if (sv && P[sv]) lang = sv;
+    var th = localStorage.getItem("theme"); if (th) root.setAttribute("data-theme", th);
+  } catch (e) {}
+  var t = function (k) { return UI[lang][k] || UI.pt[k]; };
+  var esc = function (x) { return String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
+  var $ = function (id) { return document.getElementById(id); };
+  var paras = function (a) { return a.map(function (x) { return "<p>" + esc(x) + "</p>"; }).join(""); };
+
+  function render() {
+    var C = P[lang], v = Math.max(0, Math.min(100, Number(P.progresso) || 0));
+    var phase = t("ph" + (v < 20 ? 0 : v < 40 ? 1 : v < 60 ? 2 : v < 80 ? 3 : 4));
+    var d = new Date(P.atualizado + "T00:00:00");
+    var data = isNaN(d) ? esc(P.atualizado) : d.toLocaleDateString(LOC[lang], { day: "2-digit", month: "long", year: "numeric" });
+    root.lang = { pt: "pt-BR", en: "en", es: "es" }[lang];
+    document.title = P.nome + " – DealeGear";
+    $("voltar").textContent = t("voltar"); $("voltar").href = P.home;
+    $("lang").value = lang; $("lang").hidden = langs.length < 2;
+
+    $("topo").innerHTML = "<div><p class=\"eyebrow\">~/ " + t("proj") + "</p><h1>" + esc(P.nome) + "</h1><p class=\"lead\">" + esc(C.frase) + "</p>" +
+      "<div class=\"prog\" role=\"progressbar\" aria-label=\"" + t("prog") + "\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"" + v + "\"><span style=\"width:" + v + "%\"></span></div>" +
+      "<span class=\"phase\">" + phase + " · " + v + "% · " + t("upd") + " " + data + "</span>" +
+      (P.repo ? "<a class=\"btn\" href=\"" + esc(P.repo) + "\" target=\"_blank\" rel=\"noopener noreferrer\">" + t("repo") + "</a>" : "") + "</div>" +
+      (P.imagem ? "<img src=\"" + esc(P.imagem) + "\" alt=\"\" onerror=\"this.remove()\" />" : "");
+
+    var S = [];
+    function sec(id, inner) { S.push([id, inner]); }
+    if (C.problema) sec("problema", paras(C.problema));
+    if (C.como) sec("como", "<ol class=\"steps\">" + C.como.map(function (x) { return "<li><strong>" + esc(x.t) + "</strong><span>" + esc(x.d) + "</span></li>"; }).join("") + "</ol>" + (C.comoNota ? "<p class=\"note\">" + esc(C.comoNota) + "</p>" : ""));
+    if (C.existe) sec("existe", "<table><thead><tr><th>" + t("item") + "</th><th>" + t("status") + "</th></tr></thead><tbody>" +
+      C.existe.map(function (x) { return "<tr><td>" + esc(x.i) + "</td><td class=\"st " + esc(x.s) + "\">" + t(x.s) + "</td></tr>"; }).join("") + "</tbody></table>");
+    if (C.base) sec("base", paras(C.base));
+    if (C.galeria) sec("galeria", "<div class=\"grid\">" + C.galeria.itens.map(function (x) {
+      return "<div class=\"card\">" + (x.img ? "<img src=\"" + esc(x.img) + "\" alt=\"\" loading=\"lazy\" onerror=\"this.remove()\" />" : "") +
+        "<h3>" + esc(x.n) + "</h3>" + (x.s ? "<em>" + esc(x.s) + "</em>" : "") + (x.d ? "<p>" + esc(x.d) + "</p>" : "") + "</div>"; }).join("") + "</div>");
+    if (C.aplic) sec("aplic", "<div class=\"grid\">" + C.aplic.map(function (x) { return "<div class=\"card\"><h3>" + esc(x.t) + "</h3><p>" + esc(x.d) + "</p></div>"; }).join("") + "</div>");
+    if (C.riscos) sec("riscos", "<div class=\"callout\"><ul class=\"check\">" + C.riscos.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>");
+    if (C.prox) sec("prox", "<ul class=\"check\">" + C.prox.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>");
+    if (C.fontes) sec("fontes", "<ul class=\"check\">" + C.fontes.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" + (C.fontesNota ? "<p class=\"note\">" + esc(C.fontesNota) + "</p>" : ""));
+    if (C.glos) sec("glos", "<dl>" + C.glos.map(function (x) { return "<dt>" + esc(x.t) + "</dt><dd>" + esc(x.d) + "</dd>"; }).join("") + "</dl>");
+
+    var title = function (id) { return id === "galeria" ? C.galeria.titulo : t(id); };
+    $("doc").innerHTML = S.map(function (s) { return "<section id=\"" + s[0] + "\"><h2>" + esc(title(s[0])) + "</h2>" + s[1] + "</section>"; }).join("");
+    $("toc").innerHTML = "<p>" + t("toc") + "</p>" + S.map(function (s) { return "<a href=\"#" + s[0] + "\">" + esc(title(s[0])) + "</a>"; }).join("");
+    $("rodape").innerHTML = "<p>" + t("aviso") + "</p><a href=\"" + esc(P.home) + "termos.html\">" + t("termos") + "</a><a href=\"" + esc(P.home) + "privacidade.html\">" + t("priv") + "</a><a href=\"" + esc(P.home) + "licenca.html\">" + t("lic") + "</a>";
+    observe();
+  }
+
+  var io;
+  function observe() {
+    if (!window.IntersectionObserver) return;
+    if (io) io.disconnect();
+    io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) {
+          document.querySelectorAll("#toc a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id); });
+        }
+      });
+    }, { rootMargin: "-20% 0px -70% 0px" });
+    document.querySelectorAll("#doc section").forEach(function (s) { io.observe(s); });
+  }
+
+  $("lang").addEventListener("change", function (e) { lang = e.target.value; try { localStorage.setItem("language", lang); } catch (x) {} render(); });
+  $("tema").addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var nw = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", nw);
+    try { localStorage.setItem("theme", nw); } catch (x) {}
+  });
+  render();
+})();
+</script>
+<!-- MÉTRICAS: cole aqui o mesmo código de contador usado na página inicial. -->
+</body>
+</html>
