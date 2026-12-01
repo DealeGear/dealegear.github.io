@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GearHub – Desenvolva o seu projeto</title>
+<meta name="description" content="Espaço para desenvolver uma ideia de projeto: escolha, planeje e execute, com os dados salvos no seu navegador." />
+<link rel="icon" type="image/webp" href="../img/favicon/dealegear-fav.webp" />
+<style>
+:root{
+  --bg:#f7f7f4; --card:#fff; --text:#14181f; --muted:#566070; --line:#d9dbd4;
+  --accent:#0b6e4f; --on-accent:#fff; --soft:#e9efe9;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1116; --card:#151a21; --text:#e6e8eb; --muted:#9aa4b2; --line:#262c36;
+    --accent:#4ade9b; --on-accent:#04210f; --soft:#14211b; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1116; --card:#151a21; --text:#e6e8eb; --muted:#9aa4b2; --line:#262c36;
+  --accent:#4ade9b; --on-accent:#04210f; --soft:#14211b; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:1.02rem/1.65 var(--sans)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:52rem;margin:0 auto;padding:0 1.25rem}
+header{border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:3.5rem;gap:1rem}
+.bar a{text-decoration:none;font:600 .95rem var(--mono);color:var(--text)}
+.tools{display:flex;gap:.5rem}
+.icon-btn{background:none;border:1px solid var(--line);color:var(--text);border-radius:.5rem;padding:.4rem .7rem;font:inherit;font-size:.9rem;cursor:pointer}
+.eyebrow{font:.85rem var(--mono);color:var(--accent);margin:2.5rem 0 .6rem}
+h1{font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.1;letter-spacing:-.03em;margin:0 0 .8rem}
+.lead{color:var(--muted);margin:0 0 1.25rem}
+h2{font-size:1.3rem;letter-spacing:-.02em;margin:0 0 .6rem}
+h2::before{content:"// ";font-family:var(--mono);color:var(--accent);font-weight:400}
+.callout{background:var(--soft);border-radius:.8rem;padding:.9rem 1.1rem;font-size:.92rem;margin:0 0 1.25rem}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 1.25rem}
+.btn{display:inline-block;text-decoration:none;font:inherit;font-weight:600;font-size:.95rem;padding:.55rem 1.1rem;border-radius:.55rem;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer}
+.btn.ghost{background:none;color:var(--text);border-color:var(--line)}
+.btn.danger{background:none;color:#c0392b;border-color:#c0392b}
+.btn.sm{padding:.3rem .7rem;font-size:.85rem}
+.link{background:none;border:0;color:var(--accent);font:inherit;cursor:pointer;padding:0}
+input,select,textarea{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:.5rem .7rem;width:100%}
+textarea{field-sizing:content;min-height:4.5rem;resize:vertical}
+label{display:block;font:.75rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:.9rem 0 .35rem}
+.form{background:var(--card);border:1px solid var(--line);border-radius:.9rem;padding:1rem 1.25rem;margin-bottom:1.25rem}
+.cols{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr))}
+.list{display:grid;gap:.8rem}
+.item{background:var(--card);border:1px solid var(--line);border-radius:.8rem;padding:1rem 1.1rem;text-align:left;font:inherit;color:inherit;cursor:pointer;display:grid;gap:.35rem}
+.item:hover{border-color:var(--accent)}
+.item h3{margin:0;font-size:1.1rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.tag{font:.72rem var(--mono);border:1px solid var(--line);border-radius:99px;padding:.1rem .6rem;color:var(--muted)}
+.tag.cat{color:var(--accent);border-color:var(--accent)}
+.prog{height:.4rem;background:var(--soft);border-radius:99px;overflow:hidden}
+.prog span{display:block;height:100%;background:var(--accent);border-radius:99px}
+.note{font:.8rem var(--mono);color:var(--muted)}
+.top2{display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem}
+.titulo{font-size:1.6rem;font-weight:700;letter-spacing:-.02em;margin:.8rem 0}
+section.blk{margin-top:2.2rem}
+.etapa{display:grid;grid-template-columns:auto 1fr auto;gap:.6rem;align-items:center;margin:.4rem 0}
+.etapa input[type=checkbox]{width:1.2rem;height:1.2rem;accent-color:var(--accent)}
+.add{display:flex;gap:.5rem;margin-top:.6rem}
+.proximo{background:var(--soft);border:1px solid var(--accent);border-radius:.9rem;padding:1rem 1.25rem;margin-top:1.25rem;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.proximo b{display:block;font:.72rem var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.proximo span{font-size:1.05rem}
+.reg{border-left:2px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:.7rem 0}
+.reg b{font:.8rem var(--mono);color:var(--accent)}
+.reg p{margin:.2rem 0;white-space:pre-wrap}
+.extra-h{display:flex;gap:.5rem;align-items:center;margin-top:1rem}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding:1.5rem 0 3rem;color:var(--muted);font-size:.9rem}
+footer a{margin-right:1rem}
+#toast{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:.6rem 1.1rem;border-radius:.6rem;font-size:.92rem;z-index:30}
+#printView{display:none}
+@media print{
+  body{background:#fff;color:#000}
+  body>*:not(#printView){display:none!important}
+  #printView{display:block;font:11pt/1.5 var(--sans);padding:0 1cm}
+  #printView h1{font-size:20pt;margin:0 0 .3rem} #printView h2{font-size:13pt;margin:1rem 0 .2rem}
+  #printView h2::before{content:""} #printView p,#printView li{margin:.15rem 0;white-space:pre-wrap}
+}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a id="voltar" href="../">← DealeGear</a>
+  <div class="tools">
+    <select class="icon-btn" id="lang" aria-label="Idioma / Language" style="width:auto"><option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option></select>
+    <button class="icon-btn" id="tema" type="button" aria-label="Tema">◐</button>
+  </div>
+</div></header>
+<main><div class="wrap" id="app"></div></main>
+<footer><div class="wrap" id="rodape"></div></footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="printView"></div>
+<input type="file" id="arq" accept="application/json,.json" hidden />
+
+<script>
+// ===================================================================
+// EDITE AQUI: endereços (relativos à pasta gearhub/) e textos.
+// ===================================================================
+var HOME = "../";
+var GEARSPARK = "../gearspark/";
+var KEY = "dealegear:gearhub:projetos";
+var KEY_BACKUP = "dealegear:gearhub:backup";
+var DIAS_BACKUP = 7;   // depois de quantos dias sem exportar o lembrete aparece
+
+var UI = {
+  pt: {
+    voltar: "← DealeGear", intro: "Desenvolva a sua ideia passo a passo, seguindo o método: Escolha, Planeje e Execute.",
+    aviso: "Seus projetos ficam salvos só neste navegador, neste aparelho. Exporte uma cópia de vez em quando: se você limpar os dados do navegador, eles são apagados.",
+    novo: "Novo projeto", sug: "Começar com etapas sugeridas", ideias: "Ver ideias no GearSpark", imp: "Importar", expAll: "Exportar tudo",
+    vazio: "Você ainda não tem projetos. Crie um novo ou comece por uma ideia do GearSpark.",
+    nome: "Nome do projeto", cat: "Categoria", niv: "Dificuldade", criar: "Criar", cancelar: "Cancelar",
+    c_hobby: "Hobby", c_carreira: "Carreira", c_renda: "Renda extra", c_startup: "Startup",
+    n1: "Iniciante", n2: "Intermediário", n3: "Avançado", s0: "Não iniciado", s1: "Em andamento", s2: "Concluído", status: "Situação",
+    escolha: "Escolha", planeje: "Planeje", execute: "Execute",
+    desc: "Descrição da ideia", porque: "Por que este projeto?", publico: "Para quem é?",
+    etapas: "Etapas", addEtapa: "Nova etapa", add: "Adicionar", recursos: "Recursos necessários", riscos: "Riscos e dúvidas",
+    diario: "Diário", regPh: "O que você fez ou aprendeu hoje?", reg: "Registrar", aprend: "Aprendizados",
+    extras: "Seções extras", secNome: "Nome da seção", rem: "Remover",
+    excluir: "Excluir projeto", confExc: "Excluir este projeto? Não dá para desfazer.", imprimir: "Imprimir / PDF", expProj: "Exportar projeto",
+    lista: "← Meus projetos", salvo: "Salvo", feitas: "etapas concluídas", upd: "Atualizado em",
+    recebida: "Ideia recebida do GearSpark: projeto criado.", jaExiste: "Este projeto já existe e foi aberto.",
+    erroImp: "Arquivo inválido.", impOk: "Projetos importados:", semSt: "Não foi possível salvar neste navegador. Exporte seus dados.",
+    aviso2: "Conteúdo informativo, sem fins lucrativos.", termos: "Termos de Uso", priv: "Privacidade", lic: "Licença", sem: "Sem nome",
+    prox: "Próximo passo", concluir: "Concluir", todasFeitas: "Todas as etapas estão concluídas. Se o projeto terminou, marque como Concluído; se não, adicione novas etapas.", semEtapas: "Adicione a primeira etapa em Planeje.", proxLista: "próxima etapa:",
+    ultBackup: "Último backup:", nuncaBackup: "Você ainda não exportou uma cópia dos seus projetos.", lembrete: "Faz {n} dias que você não exporta uma cópia dos seus projetos.", expAgora: "Exportar agora",
+    copiarIA: "Copiar para IA", iaTitulo: "Texto para uma IA", iaAviso: "Ao colar este texto em um assistente de IA, ele será enviado à empresa responsável por esse serviço. Remova dados pessoais ou sensíveis antes. As sugestões podem conter erros: confira antes de agir.",
+    iaCopiar: "Copiar texto", iaCopiado: "Texto copiado.", iaFechar: "Fechar", iaDica: "Dica: use “Copiar para IA” e cole o texto em um assistente para receber sugestões sobre o seu plano.",
+    prompt: "Atue como um mentor de projetos. Analise o plano abaixo, aponte lacunas e riscos, sugira os próximos passos concretos e faça até 5 perguntas que me ajudem a decidir. Não prometa resultados financeiros nem dê aconselhamento financeiro, jurídico ou médico; diga o que precisa ser verificado por um profissional."
+  },
+  en: {
+    voltar: "← DealeGear", intro: "Develop your idea step by step, following the method: Choose, Plan and Execute.",
+    aviso: "Your projects are saved only in this browser, on this device. Export a copy now and then: clearing the browser data deletes them.",
+    novo: "New project", sug: "Start with suggested steps", ideias: "See ideas on GearSpark", imp: "Import", expAll: "Export all",
+    vazio: "You have no projects yet. Create a new one or start from a GearSpark idea.",
+    nome: "Project name", cat: "Category", niv: "Difficulty", criar: "Create", cancelar: "Cancel",
+    c_hobby: "Hobby", c_carreira: "Career", c_renda: "Extra income", c_startup: "Startup",
+    n1: "Beginner", n2: "Intermediate", n3: "Advanced", s0: "Not started", s1: "In progress", s2: "Done", status: "Status",
+    escolha: "Choose", planeje: "Plan", execute: "Execute",
+    desc: "Idea description", porque: "Why this project?", publico: "Who is it for?",
+    etapas: "Steps", addEtapa: "New step", add: "Add", recursos: "Resources needed", riscos: "Risks and open questions",
+    diario: "Journal", regPh: "What did you do or learn today?", reg: "Log", aprend: "Lessons learned",
+    extras: "Extra sections", secNome: "Section name", rem: "Remove",
+    excluir: "Delete project", confExc: "Delete this project? This cannot be undone.", imprimir: "Print / PDF", expProj: "Export project",
+    lista: "← My projects", salvo: "Saved", feitas: "steps done", upd: "Updated on",
+    recebida: "Idea received from GearSpark: project created.", jaExiste: "This project already exists and was opened.",
+    erroImp: "Invalid file.", impOk: "Projects imported:", semSt: "Could not save in this browser. Export your data.",
+    aviso2: "Informational, non-profit content.", termos: "Terms of Use", priv: "Privacy", lic: "License", sem: "Untitled",
+    prox: "Next step", concluir: "Done", todasFeitas: "All steps are done. If the project is finished, mark it as Done; otherwise, add new steps.", semEtapas: "Add your first step under Plan.", proxLista: "next step:",
+    ultBackup: "Last backup:", nuncaBackup: "You haven’t exported a copy of your projects yet.", lembrete: "It has been {n} days since you last exported a copy of your projects.", expAgora: "Export now",
+    copiarIA: "Copy for AI", iaTitulo: "Text for an AI", iaAviso: "When you paste this text into an AI assistant, it is sent to the company behind that service. Remove personal or sensitive data first. Suggestions may contain mistakes: check them before acting.",
+    iaCopiar: "Copy text", iaCopiado: "Text copied.", iaFechar: "Close", iaDica: "Tip: use “Copy for AI” and paste the text into an assistant to get suggestions about your plan.",
+    prompt: "Act as a project mentor. Review the plan below, point out gaps and risks, suggest concrete next steps and ask up to 5 questions that help me decide. Do not promise financial results or give financial, legal or medical advice; say what should be checked with a professional."
+  },
+  es: {
+    voltar: "← DealeGear", intro: "Desarrolla tu idea paso a paso, siguiendo el método: Elige, Planifica y Ejecuta.",
+    aviso: "Tus proyectos se guardan solo en este navegador, en este dispositivo. Exporta una copia de vez en cuando: si borras los datos del navegador, se eliminan.",
+    novo: "Nuevo proyecto", sug: "Empezar con etapas sugeridas", ideias: "Ver ideas en GearSpark", imp: "Importar", expAll: "Exportar todo",
+    vazio: "Aún no tienes proyectos. Crea uno nuevo o empieza con una idea de GearSpark.",
+    nome: "Nombre del proyecto", cat: "Categoría", niv: "Dificultad", criar: "Crear", cancelar: "Cancelar",
+    c_hobby: "Pasatiempo", c_carreira: "Carrera", c_renda: "Ingreso extra", c_startup: "Startup",
+    n1: "Principiante", n2: "Intermedio", n3: "Avanzado", s0: "Sin empezar", s1: "En curso", s2: "Terminado", status: "Estado",
+    escolha: "Elige", planeje: "Planifica", execute: "Ejecuta",
+    desc: "Descripción de la idea", porque: "¿Por qué este proyecto?", publico: "¿Para quién es?",
+    etapas: "Etapas", addEtapa: "Nueva etapa", add: "Añadir", recursos: "Recursos necesarios", riscos: "Riesgos y dudas",
+    diario: "Diario", regPh: "¿Qué hiciste o aprendiste hoy?", reg: "Registrar", aprend: "Aprendizajes",
+    extras: "Secciones extra", secNome: "Nombre de la sección", rem: "Quitar",
+    excluir: "Eliminar proyecto", confExc: "¿Eliminar este proyecto? No se puede deshacer.", imprimir: "Imprimir / PDF", expProj: "Exportar proyecto",
+    lista: "← Mis proyectos", salvo: "Guardado", feitas: "etapas completadas", upd: "Actualizado el",
+    recebida: "Idea recibida de GearSpark: proyecto creado.", jaExiste: "Este proyecto ya existe y se abrió.",
+    erroImp: "Archivo inválido.", impOk: "Proyectos importados:", semSt: "No se pudo guardar en este navegador. Exporta tus datos.",
+    aviso2: "Contenido informativo, sin fines de lucro.", termos: "Términos de Uso", priv: "Privacidad", lic: "Licencia", sem: "Sin nombre",
+    prox: "Próximo paso", concluir: "Hecho", todasFeitas: "Todas las etapas están completadas. Si el proyecto terminó, márcalo como Terminado; si no, añade nuevas etapas.", semEtapas: "Añade la primera etapa en Planifica.", proxLista: "próxima etapa:",
+    ultBackup: "Última copia:", nuncaBackup: "Aún no has exportado una copia de tus proyectos.", lembrete: "Hace {n} días que no exportas una copia de tus proyectos.", expAgora: "Exportar ahora",
+    copiarIA: "Copiar para IA", iaTitulo: "Texto para una IA", iaAviso: "Al pegar este texto en un asistente de IA, se enviará a la empresa responsable de ese servicio. Elimina antes los datos personales o sensibles. Las sugerencias pueden contener errores: compruébalas antes de actuar.",
+    iaCopiar: "Copiar texto", iaCopiado: "Texto copiado.", iaFechar: "Cerrar", iaDica: "Consejo: usa “Copiar para IA” y pega el texto en un asistente para recibir sugerencias sobre tu plan.",
+    prompt: "Actúa como mentor de proyectos. Analiza el plan de abajo, señala vacíos y riesgos, sugiere próximos pasos concretos y hazme hasta 5 preguntas que me ayuden a decidir. No prometas resultados financieros ni des asesoramiento financiero, jurídico o médico; indica qué debe verificar un profesional."
+  }
+};
+var CATS = ["hobby", "carreira", "renda", "startup"];
+
+// Texto de orientação de cada categoria (aparece em cinza nos campos vazios).
+var GUIA = {
+ "pt": {
+  "hobby": {
+   "descricao": "Este projeto é uma expressão da sua paixão pessoal. O objetivo principal é o aprendizado, a satisfação e o desenvolvimento de uma habilidade que traz alegria e relaxamento. Foque na jornada, não apenas no resultado final.",
+   "publico": "O público-alvo é você mesmo. Pense em suas próprias necessidades, gostos e no que você espera alcançar com essa atividade. Se for compartilhar, considere amigos, familiares ou comunidades online com interesses semelhantes.",
+   "recursos": "Liste as ferramentas, materiais e equipamentos necessários. Inclua também recursos de aprendizado, como canais no YouTube, livros, cursos online ou comunidades. Não se esqueça de dedicar tempo e espaço físico para o seu hobby."
+  },
+  "renda": {
+   "descricao": "Este projeto visa gerar uma fonte de renda complementar de forma sustentável. O objetivo é validar uma ideia de negócio com baixo investimento inicial, testando a aceitação do mercado antes de escalá-lo.",
+   "publico": "Defina claramente quem são seus clientes potenciais. Quais são seus problemas ou desejos que seu produto/serviço resolve? Use dados demográficos, interesses e comportamentos para criar um perfil detalhado.",
+   "recursos": "Mapeie todos os custos envolvidos: matéria-prima, ferramentas, marketing, taxas de plataformas. Avalie seu tempo disponível e as habilidades que precisa desenvolver ou terceirizar. Considere também um pequeno capital de giro."
+  },
+  "carreira": {
+   "descricao": "Este é um plano de ação estratégico para o seu desenvolvimento profissional. O objetivo é adquirir novas competências, aumentar sua visibilidade no mercado e alcançar um cargo ou nível de satisfação desejado em um prazo definido.",
+   "publico": "Seu público-alvo são recrutadores, gestores de contratação e sua rede de contatos profissionais. O que eles valorizam? Quais habilidades estão em demanda no seu setor? Adapte seu plano para atender a essas expectativas.",
+   "recursos": "Identifique cursos, certificações, livros e mentores que podem acelerar seu aprendizado. Participe de eventos, webinars e grupos na sua área. Aloque tempo e, se necessário, orçamento para investimentos em sua formação."
+  },
+  "startup": {
+   "descricao": "Este projeto visa transformar uma ideia inovadora em um negócio escalável. O objetivo é validar a hipótese central do seu modelo de negócios com o mínimo de recursos, construindo um Produto Mínimo Viável (MVP) e obtendo feedback do mercado.",
+   "publico": "Quem é o seu 'early adopter'? Descreva o segmento de clientes que sente a dor que sua solução resolve de forma mais aguda. Entenda profundamente seus hábitos, necessidades e vontades de pagar por uma solução.",
+   "recursos": "Recursos-chave incluem sua equipe co-fundadora, conhecimento técnico de mercado, uma rede de contatos para validação e um capital inicial (seja ele próprio, de anjos ou aceleradoras). Ferramentas de baixo custo para desenvolvimento e marketing são essenciais."
+  }
+ },
+ "en": {
+  "hobby": {
+   "descricao": "This project is an expression of your personal passion. The main goal is learning, satisfaction, and developing a skill that brings joy and relaxation. Focus on the journey, not just the final outcome.",
+   "publico": "The target audience is yourself. Think about your own needs, tastes, and what you hope to achieve with this activity. If you plan to share, consider friends, family, or online communities with similar interests.",
+   "recursos": "List the necessary tools, materials, and equipment. Also include learning resources like YouTube channels, books, online courses, or communities. Don't forget to dedicate time and physical space for your hobby."
+  },
+  "renda": {
+   "descricao": "This project aims to generate a supplementary source of income sustainably. The goal is to validate a business idea with low initial investment, testing market acceptance before scaling.",
+   "publico": "Clearly define who your potential customers are. What are their problems or desires that your product/service solves? Use demographics, interests, and behaviors to create a detailed profile.",
+   "recursos": "Map out all costs involved: raw materials, tools, marketing, platform fees. Assess your available time and the skills you need to develop or outsource. Consider a small amount of working capital as well."
+  },
+  "carreira": {
+   "descricao": "This is a strategic action plan for your professional development. The goal is to acquire new competencies, increase your market visibility, and reach a desired position or level of satisfaction within a defined timeframe.",
+   "publico": "Your target audience is recruiters, hiring managers, and your professional network. What do they value? Which skills are in demand in your sector? Adapt your plan to meet these expectations.",
+   "recursos": "Identify courses, certifications, books, and mentors that can accelerate your learning. Attend events, webinars, and groups in your field. Allocate time and, if necessary, a budget for investments in your education."
+  },
+  "startup": {
+   "descricao": "This project aims to transform an innovative idea into a scalable business. The goal is to validate the central hypothesis of your business model with minimal resources by building a Minimum Viable Product (MVP) and getting market feedback.",
+   "publico": "Who is your 'early adopter'? Describe the customer segment that feels the pain your solution solves most acutely. Deeply understand their habits, needs, and willingness to pay for a solution.",
+   "recursos": "Key resources include your co-founding team, market knowledge, a network for validation, and initial capital (whether self-funded, from angels, or accelerators). Low-cost tools for development and marketing are essential."
+  }
+ },
+ "es": {
+  "hobby": {
+   "descricao": "Este proyecto es una expresión de tu pasión personal. El objetivo principal es el aprendizaje, la satisfacción y el desarrollo de una habilidad que aporta alegría y relajación. Céntrate en el viaje, no solo en el resultado final.",
+   "publico": "El público objetivo eres tú mismo. Piensa en tus propias necesidades, gustos y lo que esperas lograr con esta actividad. Si planeas compartirlo, considera amigos, familiares o comunidades en línea con intereses similares.",
+   "recursos": "Enumera las herramientas, materiales y equipos necesarios. Incluye también recursos de aprendizaje como canales de YouTube, libros, cursos en línea o comunidades. No olvides dedicar tiempo y espacio físico para tu hobby."
+  },
+  "renda": {
+   "descricao": "Este proyecto tiene como objetivo generar una fuente de ingresos complementaria de manera sostenible. La meta es validar una idea de negocio con baja inversión inicial, probando la aceptación del mercado antes de escalarla.",
+   "publico": "Define claramente quiénes son tus clientes potenciales. ¿Cuáles son sus problemas o deseos que tu producto/servicio resuelve? Utiliza datos demográficos, intereses y comportamientos para crear un perfil detallado.",
+   "recursos": "Mapea todos los costos involucrados: materias primas, herramientas, marketing, tarifas de plataformas. Evalúa tu tiempo disponible y las habilidades que necesitas desarrollar o externalizar. Considera también un pequeño capital de trabajo."
+  },
+  "carreira": {
+   "descricao": "Este es un plan de acción estratégico para tu desarrollo profesional. El objetivo es adquirir nuevas competencias, aumentar tu visibilidad en el mercado y alcanzar un puesto o nivel de satisfacción deseado en un plazo definido.",
+   "publico": "Tu público objetivo son los reclutadores, los gerentes de contratación y tu red de contactos profesionales. ¿Qué valoran ellos? ¿Qué habilidades están en demanda en tu sector? Adapta tu plan para cumplir con estas expectativas.",
+   "recursos": "Identifica cursos, certificaciones, libros y mentores que puedan acelerar tu aprendizaje. Asiste a eventos, seminarios web y grupos en tu área. Asigna tiempo y, si es necesario, un presupuesto para inversiones en tu formación."
+  },
+  "startup": {
+   "descricao": "Este proyecto tiene como objetivo transformar una idea innovadora en un negocio escalable. La meta es validar la hipótesis central de tu modelo de negocio con los mínimos recursos, construyendo un Producto Mínimo Viable (MVP) y obteniendo retroalimentación del mercado.",
+   "publico": "¿Quién es tu 'early adopter'? Describe el segmento de clientes que siente el dolor que tu solución resuelve de forma más aguda. Comprende profundamente sus hábitos, necesidades y disposición a pagar por una solución.",
+   "recursos": "Los recursos clave incluyen tu equipo fundador, conocimiento del mercado, una red para la validación y capital inicial (ya sea propio, de ángeles inversores o aceleradoras). Las herramientas de bajo costo para desarrollo y marketing son esenciales."
+  }
+ }
+};
+
+// Etapas sugeridas ao criar um projeto do zero (opcional, caixa no formulário).
+var PASSOS = {
+ "pt": {
+  "hobby": [
+   "Pesquisar o básico sobre o hobby",
+   "Separar o material essencial",
+   "Reservar um tempo fixo na semana para praticar",
+   "Registrar o progresso para manter a motivação"
+  ],
+  "carreira": [
+   "Atualizar o currículo e o perfil profissional",
+   "Conectar-se com 5 profissionais da área",
+   "Escolher um curso fundamental para a meta",
+   "Definir uma meta SMART para os próximos 3 meses"
+  ],
+  "renda": [
+   "Mapear os custos envolvidos",
+   "Criar uma versão mínima do produto ou serviço",
+   "Escolher onde vender e preparar fotos e descrição",
+   "Testar o processo com uma primeira venda para um conhecido"
+  ],
+  "startup": [
+   "Conversar com potenciais clientes para validar o problema",
+   "Criar um protótipo de baixa fidelidade",
+   "Montar uma página simples para medir o interesse",
+   "Definir as métricas de sucesso do MVP"
+  ]
+ },
+ "en": {
+  "hobby": [
+   "Research the basics of the hobby",
+   "Gather the essential materials",
+   "Set aside a fixed time each week to practice",
+   "Record your progress to stay motivated"
+  ],
+  "carreira": [
+   "Update your résumé and professional profile",
+   "Connect with 5 professionals in your field",
+   "Pick a foundational course for your goal",
+   "Set a SMART goal for the next 3 months"
+  ],
+  "renda": [
+   "Map out the costs involved",
+   "Create a minimal version of the product or service",
+   "Choose where to sell and prepare photos and a description",
+   "Test the process with a first sale to someone you know"
+  ],
+  "startup": [
+   "Talk to potential customers to validate the problem",
+   "Build a low-fidelity prototype",
+   "Set up a simple page to measure interest",
+   "Define the success metrics for the MVP"
+  ]
+ },
+ "es": {
+  "hobby": [
+   "Investigar lo básico del pasatiempo",
+   "Reunir el material esencial",
+   "Reservar un tiempo fijo a la semana para practicar",
+   "Registrar el progreso para mantener la motivación"
+  ],
+  "carreira": [
+   "Actualizar el currículum y el perfil profesional",
+   "Conectar con 5 profesionales del área",
+   "Elegir un curso fundamental para la meta",
+   "Definir una meta SMART para los próximos 3 meses"
+  ],
+  "renda": [
+   "Mapear los costos involucrados",
+   "Crear una versión mínima del producto o servicio",
+   "Elegir dónde vender y preparar fotos y descripción",
+   "Probar el proceso con una primera venta a un conocido"
+  ],
+  "startup": [
+   "Conversar con posibles clientes para validar el problema",
+   "Crear un prototipo de baja fidelidad",
+   "Montar una página simple para medir el interés",
+   "Definir las métricas de éxito del MVP"
+  ]
+ }
+};
+
+(function () {
+  var root = document.documentElement, lang = "pt", db = [], cur = null, timer = null, tt = null, backup = "";
+  var $ = function (id) { return document.getElementById(id); };
+  var t = function (k) { return (UI[lang] && UI[lang][k]) || UI.pt[k] || k; };
+  var esc = function (x) { return String(x == null ? "" : x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
+  var agora = function () { return new Date().toISOString(); };
+  var uid = function () { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); };
+  var LOC = { pt: "pt-BR", en: "en-US", es: "es" };
+  var fdata = function (iso) { var d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString(LOC[lang], { day: "2-digit", month: "short", year: "numeric" }); };
+
+  try {
+    var th = localStorage.getItem("theme"); if (th) root.setAttribute("data-theme", th);
+    var sv = localStorage.getItem("language"); if (sv && UI[sv]) lang = sv;
+  } catch (e) {}
+
+  // ---------- dados ----------
+  function limpa(p) {
+    p = p || {};
+    var s = function (x, n) { return String(x == null ? "" : x).slice(0, n); };
+    var arr = function (x, n) { return Array.isArray(x) ? x.slice(0, n) : []; };
+    var num = function (x, ok, d) { x = Number(x); return ok.indexOf(x) > -1 ? x : d; };
+    return {
+      id: s(p.id, 80) || uid(), titulo: s(p.titulo, 120) || t("sem"),
+      categoria: CATS.indexOf(p.categoria) > -1 ? p.categoria : "hobby", nivel: num(p.nivel, [1, 2, 3], 1), status: num(p.status, [0, 1, 2], 0),
+      descricao: s(p.descricao, 3000), porque: s(p.porque, 3000), publico: s(p.publico, 3000), recursos: s(p.recursos, 3000), riscos: s(p.riscos, 3000), aprendizados: s(p.aprendizados, 3000),
+      etapas: arr(p.etapas, 100).map(function (e) { e = e || {}; return { t: s(e.t, 300), f: !!e.f }; }),
+      diario: arr(p.diario, 500).map(function (d) { d = d || {}; return { d: s(d.d, 40), t: s(d.t, 3000) }; }),
+      extras: arr(p.extras, 30).map(function (x) { x = x || {}; return { t: s(x.t, 80), x: s(x.x, 5000) }; }),
+      criado: s(p.criado, 40) || agora(), atualizado: s(p.atualizado, 40) || agora()
+    };
+  }
+  function carregar() {
+    try { backup = localStorage.getItem(KEY_BACKUP) || ""; } catch (e) {}
+    try { var r = JSON.parse(localStorage.getItem(KEY) || "[]"); db = Array.isArray(r) ? r.map(limpa) : []; } catch (e) { db = []; }
+  }
+  function gravar() {
+    try { localStorage.setItem(KEY, JSON.stringify(db)); return true; } catch (e) { aviso(t("semSt")); return false; }
+  }
+  function tocar() {
+    cur.atualizado = agora(); clearTimeout(timer);
+    timer = setTimeout(function () { if (gravar()) { var s = $("salvo"); if (s) s.textContent = t("salvo") + " ✓"; } }, 300);
+  }
+  function marcarBackup() { backup = agora(); try { localStorage.setItem(KEY_BACKUP, backup); } catch (e) {} }
+  function aviso(msg) {
+    var el = $("toast"); el.textContent = msg; el.hidden = false; clearTimeout(tt); tt = setTimeout(function () { el.hidden = true; }, 4000);
+  }
+  function baixar(nome, obj) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" }));
+    a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+  }
+  var slug = function (x) { return String(x).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "projeto"; };
+
+  // ---------- telas ----------
+  var opts = function (list, sel, lab) { return list.map(function (k) { return "<option value=\"" + k + "\"" + (String(k) === String(sel) ? " selected" : "") + ">" + esc(lab(k)) + "</option>"; }).join(""); };
+  var catL = function (k) { return t("c_" + k); }, nivL = function (k) { return t("n" + k); }, stL = function (k) { return t("s" + k); };
+  var pct = function (p) { var f = p.etapas.filter(function (e) { return e.f; }).length; return p.etapas.length ? Math.round(100 * f / p.etapas.length) : 0; };
+
+  function proxIdx(p) { for (var i = 0; i < p.etapas.length; i++) if (!p.etapas[i].f) return i; return -1; }
+  function proxHtml() {
+    var i = proxIdx(cur), b = "<b>" + t("prox") + "</b>";
+    if (!cur.etapas.length) return "<div class=\"proximo\"><div>" + b + "<span>" + t("semEtapas") + "</span></div></div>";
+    if (i < 0) return "<div class=\"proximo\"><div>" + b + "<span>" + t("todasFeitas") + "</span></div></div>";
+    return "<div class=\"proximo\"><div>" + b + "<span>" + esc(cur.etapas[i].t || "…") + "</span></div><button class=\"btn sm\" data-a=\"concluirProx\">" + t("concluir") + "</button></div>";
+  }
+  function atualizaProx() { var el = $("prox"); if (el) el.innerHTML = proxHtml(); }
+  function autoStatus() { if (cur.status === 0 && cur.etapas.some(function (e) { return e.f; })) { cur.status = 1; var s = $("f_status"); if (s) s.value = "1"; } }
+  function backupHtml() {
+    if (!db.length) return "";
+    var ult = db.reduce(function (m, p) { return p.atualizado > m ? p.atualizado : m; }, "");
+    var ref = backup || db.reduce(function (m, p) { return !m || p.criado < m ? p.criado : m; }, "");
+    var dias = Math.floor((Date.now() - Date.parse(ref)) / 864e5);
+    if ((!backup || ult > backup) && dias >= DIAS_BACKUP)
+      return "<div class=\"callout\">" + (backup ? t("lembrete").replace("{n}", dias) : t("nuncaBackup")) + " <button class=\"link\" data-a=\"expAll\">" + t("expAgora") + "</button></div>";
+    return "<p class=\"note\">" + (backup ? t("ultBackup") + " " + fdata(backup) : t("nuncaBackup")) + "</p>";
+  }
+  function mdProjeto() {
+    var p = cur, sec = function (r, v) { return v ? "\n## " + t(r) + "\n" + v + "\n" : ""; };
+    return t("prompt") + "\n\n---\n\n# " + p.titulo + "\n- " + t("cat") + ": " + catL(p.categoria) + "\n- " + t("niv") + ": " + nivL(p.nivel) + "\n- " + t("status") + ": " + stL(p.status) + "\n" +
+      sec("desc", p.descricao) + sec("porque", p.porque) + sec("publico", p.publico) +
+      (p.etapas.length ? "\n## " + t("etapas") + "\n" + p.etapas.map(function (e) { return "- [" + (e.f ? "x" : " ") + "] " + e.t; }).join("\n") + "\n" : "") +
+      sec("recursos", p.recursos) + sec("riscos", p.riscos) +
+      (p.diario.length ? "\n## " + t("diario") + "\n" + p.diario.map(function (r) { return "- " + r.d + ": " + r.t; }).join("\n") + "\n" : "") +
+      sec("aprend", p.aprendizados) + p.extras.map(function (x) { return "\n## " + x.t + "\n" + x.x + "\n"; }).join("");
+  }
+  function guia(cat, campo) { var g = (GUIA[lang] || GUIA.pt)[cat]; return (g && g[campo]) || ""; }
+
+  function lista() {
+    cur = null;
+    var ord = db.slice().sort(function (a, b) { return a.atualizado < b.atualizado ? 1 : -1; });
+    $("app").innerHTML = "<p class=\"eyebrow\">~/ gearhub</p><h1>GearHub</h1><p class=\"lead\">" + t("intro") + "</p>" +
+      "<div class=\"callout\">" + t("aviso") + "</div>" + backupHtml() +
+      "<div class=\"actions\"><button class=\"btn\" data-a=\"novo\">" + t("novo") + "</button><a class=\"btn ghost\" href=\"" + esc(GEARSPARK) + "\">" + t("ideias") + "</a>" +
+      "<button class=\"btn ghost\" data-a=\"imp\">" + t("imp") + "</button>" + (db.length ? "<button class=\"btn ghost\" data-a=\"expAll\">" + t("expAll") + "</button>" : "") + "</div>" +
+      "<div class=\"form\" id=\"fNovo\" hidden><label for=\"nNome\">" + t("nome") + "</label><input id=\"nNome\" maxlength=\"120\" />" +
+      "<div class=\"cols\"><div><label for=\"nCat\">" + t("cat") + "</label><select id=\"nCat\">" + opts(CATS, "hobby", catL) + "</select></div>" +
+      "<div><label for=\"nNiv\">" + t("niv") + "</label><select id=\"nNiv\">" + opts([1, 2, 3], 1, nivL) + "</select></div></div>" +
+      "<label style=\"display:flex;gap:.5rem;align-items:center;text-transform:none;font:inherit;letter-spacing:0;color:inherit;margin-top:1rem\"><input type=\"checkbox\" id=\"nSug\" checked style=\"width:auto\" />" + t("sug") + "</label>" +
+      "<div class=\"actions\" style=\"margin:1rem 0 0\"><button class=\"btn\" data-a=\"criar\">" + t("criar") + "</button><button class=\"btn ghost\" data-a=\"cancelar\">" + t("cancelar") + "</button></div></div>" +
+      (ord.length ? "<div class=\"list\">" + ord.map(function (p) {
+        return "<button class=\"item\" data-a=\"abrir\" data-id=\"" + esc(p.id) + "\"><h3>" + esc(p.titulo) + "</h3><div class=\"tags\"><span class=\"tag cat\">" + esc(catL(p.categoria)) + "</span><span class=\"tag\">" + esc(nivL(p.nivel)) + "</span><span class=\"tag\">" + esc(stL(p.status)) + "</span></div>" +
+          "<div class=\"prog\"><span style=\"width:" + pct(p) + "%\"></span></div><span class=\"note\">" + pct(p) + "% · " + t("upd") + " " + fdata(p.atualizado) + "</span>" + (proxIdx(p) > -1 ? "<span class=\"note\">→ " + t("proxLista") + " " + esc(p.etapas[proxIdx(p)].t) + "</span>" : "") + "</button>"; }).join("") + "</div>"
+        : "<p class=\"note\">" + t("vazio") + "</p>");
+  }
+
+  function projeto() {
+    var p = cur, f = p.etapas.filter(function (e) { return e.f; }).length;
+    var ta = function (campo, rot) { return "<label for=\"f_" + campo + "\">" + t(rot) + "</label><textarea id=\"f_" + campo + "\" data-f=\"" + campo + "\" maxlength=\"3000\" placeholder=\"" + esc(guia(p.categoria, campo)) + "\">" + esc(p[campo]) + "</textarea>"; };
+    $("app").innerHTML =
+      "<div class=\"top2\"><button class=\"link\" data-a=\"lista\">" + t("lista") + "</button><span class=\"note\" id=\"salvo\"></span></div>" +
+      "<input class=\"titulo\" data-f=\"titulo\" maxlength=\"120\" value=\"" + esc(p.titulo) + "\" aria-label=\"" + t("nome") + "\" />" +
+      "<div class=\"cols\"><div><label for=\"f_categoria\">" + t("cat") + "</label><select id=\"f_categoria\" data-f=\"categoria\">" + opts(CATS, p.categoria, catL) + "</select></div>" +
+      "<div><label for=\"f_nivel\">" + t("niv") + "</label><select id=\"f_nivel\" data-f=\"nivel\">" + opts([1, 2, 3], p.nivel, nivL) + "</select></div>" +
+      "<div><label for=\"f_status\">" + t("status") + "</label><select id=\"f_status\" data-f=\"status\">" + opts([0, 1, 2], p.status, stL) + "</select></div></div>" +
+      "<div id=\"prox\">" + proxHtml() + "</div><section class=\"blk\"><h2>" + t("escolha") + "</h2>" + ta("descricao", "desc") + ta("porque", "porque") + ta("publico", "publico") + "</section>" +
+      "<section class=\"blk\"><h2>" + t("planeje") + "</h2><div class=\"prog\"><span id=\"pb\" style=\"width:" + pct(p) + "%\"></span></div><p class=\"note\" id=\"pt\">" + f + "/" + p.etapas.length + " " + t("feitas") + "</p>" +
+      p.etapas.map(function (e, i) { return "<div class=\"etapa\"><input type=\"checkbox\" data-chk=\"" + i + "\"" + (e.f ? " checked" : "") + " aria-label=\"" + esc(e.t) + "\" /><input data-et=\"" + i + "\" maxlength=\"300\" value=\"" + esc(e.t) + "\" /><button class=\"btn ghost sm\" data-a=\"delEtapa\" data-i=\"" + i + "\" aria-label=\"" + t("rem") + "\">✕</button></div>"; }).join("") +
+      "<div class=\"add\"><input id=\"nEtapa\" maxlength=\"300\" placeholder=\"" + t("addEtapa") + "\" aria-label=\"" + t("addEtapa") + "\" /><button class=\"btn sm\" data-a=\"addEtapa\">" + t("add") + "</button></div>" +
+      ta("recursos", "recursos") + ta("riscos", "riscos") + "</section>" +
+      "<section class=\"blk\"><h2>" + t("execute") + "</h2><label for=\"nReg\">" + t("diario") + "</label><textarea id=\"nReg\" maxlength=\"3000\" placeholder=\"" + t("regPh") + "\"></textarea>" +
+      "<div class=\"add\"><button class=\"btn sm\" data-a=\"addReg\">" + t("reg") + "</button></div>" +
+      p.diario.slice().reverse().map(function (r, j) { var i = p.diario.length - 1 - j; return "<div class=\"reg\"><b>" + esc(r.d) + "</b> <button class=\"link\" data-a=\"delReg\" data-i=\"" + i + "\" aria-label=\"" + t("rem") + "\">✕</button><p>" + esc(r.t) + "</p></div>"; }).join("") +
+      ta("aprendizados", "aprend") + "</section>" +
+      "<section class=\"blk\"><h2>" + t("extras") + "</h2>" +
+      p.extras.map(function (x, i) { return "<div class=\"extra-h\"><input data-xt=\"" + i + "\" maxlength=\"80\" value=\"" + esc(x.t) + "\" aria-label=\"" + t("secNome") + "\" /><button class=\"btn ghost sm\" data-a=\"delSec\" data-i=\"" + i + "\" aria-label=\"" + t("rem") + "\">✕</button></div><textarea data-xx=\"" + i + "\" maxlength=\"5000\">" + esc(x.x) + "</textarea>"; }).join("") +
+      "<div class=\"add\"><input id=\"nSec\" maxlength=\"80\" placeholder=\"" + t("secNome") + "\" aria-label=\"" + t("secNome") + "\" /><button class=\"btn sm\" data-a=\"addSec\">" + t("add") + "</button></div></section>" +
+      "<div class=\"actions\" style=\"margin-top:2.5rem\"><button class=\"btn ghost\" data-a=\"ia\">" + t("copiarIA") + "</button><button class=\"btn ghost\" data-a=\"imprimir\">" + t("imprimir") + "</button><button class=\"btn ghost\" data-a=\"expProj\">" + t("expProj") + "</button><button class=\"btn danger\" data-a=\"excluir\">" + t("excluir") + "</button></div><p class=\"note\">" + t("iaDica") + "</p><div id=\"iaBox\" class=\"form\" hidden></div>";
+  }
+
+  function render() {
+    root.lang = { pt: "pt-BR", en: "en", es: "es" }[lang];
+    $("lang").value = lang; $("voltar").textContent = t("voltar"); $("voltar").href = HOME;
+    $("rodape").innerHTML = "<p>" + t("aviso2") + "</p><a href=\"" + esc(HOME) + "termos.html\">" + t("termos") + "</a><a href=\"" + esc(HOME) + "privacidade.html\">" + t("priv") + "</a><a href=\"" + esc(HOME) + "licenca.html\">" + t("lic") + "</a>";
+    if (cur) projeto(); else lista();
+  }
+  function abrir(id) { cur = db.filter(function (p) { return p.id === id; })[0] || null; render(); window.scrollTo(0, 0); }
+
+  function impressao() {
+    var p = cur, h = function (r, v) { return v ? "<h2>" + t(r) + "</h2><p>" + esc(v) + "</p>" : ""; };
+    $("printView").innerHTML = "<h1>" + esc(p.titulo) + "</h1><p>" + esc(catL(p.categoria)) + " · " + esc(nivL(p.nivel)) + " · " + esc(stL(p.status)) + " · " + t("upd") + " " + fdata(p.atualizado) + "</p>" +
+      h("desc", p.descricao) + h("porque", p.porque) + h("publico", p.publico) +
+      (p.etapas.length ? "<h2>" + t("etapas") + "</h2><ul style=\"list-style:none;padding:0\">" + p.etapas.map(function (e) { return "<li>" + (e.f ? "☑ " : "☐ ") + esc(e.t) + "</li>"; }).join("") + "</ul>" : "") +
+      h("recursos", p.recursos) + h("riscos", p.riscos) +
+      (p.diario.length ? "<h2>" + t("diario") + "</h2>" + p.diario.map(function (r) { return "<p><b>" + esc(r.d) + "</b> — " + esc(r.t) + "</p>"; }).join("") : "") +
+      h("aprend", p.aprendizados) + p.extras.map(function (x) { return "<h2>" + esc(x.t) + "</h2><p>" + esc(x.x) + "</p>"; }).join("");
+    window.print();
+  }
+
+  // ---------- eventos ----------
+  $("app").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-a]"); if (!b) return;
+    var a = b.getAttribute("data-a"), i = Number(b.getAttribute("data-i"));
+    if (a === "novo") { $("fNovo").hidden = false; $("nNome").focus(); }
+    else if (a === "cancelar") { $("fNovo").hidden = true; }
+    else if (a === "criar") {
+      var n = limpa({ titulo: $("nNome").value.trim(), categoria: $("nCat").value, nivel: $("nNiv").value, id: uid() });
+      if ($("nSug").checked) n.etapas = (PASSOS[lang] || PASSOS.pt)[n.categoria].map(function (x) { return { t: x, f: false }; });
+      db.push(n); gravar(); cur = n; render();
+    }
+    else if (a === "abrir") abrir(b.getAttribute("data-id"));
+    else if (a === "lista") { cur = null; render(); }
+    else if (a === "imp") $("arq").click();
+    else if (a === "expAll") { baixar("gearhub-projetos.json", { versao: 1, projetos: db }); marcarBackup(); lista(); }
+    else if (a === "expProj") { baixar("gearhub-" + slug(cur.titulo) + ".json", { versao: 1, projetos: [cur] }); if (db.length === 1) marcarBackup(); }
+    else if (a === "imprimir") impressao();
+    else if (a === "concluirProx") { var k = proxIdx(cur); if (k > -1) { cur.etapas[k].f = true; autoStatus(); tocar(); var y = window.scrollY || 0; projeto(); window.scrollTo(0, y); } }
+    else if (a === "ia") {
+      var box = $("iaBox"); box.hidden = false;
+      box.innerHTML = "<h2>" + t("iaTitulo") + "</h2><p class=\"note\">" + t("iaAviso") + "</p><textarea id=\"iaTxt\" readonly style=\"field-sizing:fixed;height:16rem\">" + esc(mdProjeto()) + "</textarea>" +
+        "<div class=\"actions\" style=\"margin:.8rem 0 0\"><button class=\"btn\" data-a=\"iaCopiar\">" + t("iaCopiar") + "</button><button class=\"btn ghost\" data-a=\"iaFechar\">" + t("iaFechar") + "</button></div>";
+      box.scrollIntoView && box.scrollIntoView({ block: "nearest" });
+    }
+    else if (a === "iaFechar") { $("iaBox").hidden = true; }
+    else if (a === "iaCopiar") {
+      var tx = $("iaTxt"), ok = function () { aviso(t("iaCopiado")); }, plano = function () { tx.select(); try { if (document.execCommand("copy")) ok(); } catch (e) {} };
+      if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tx.value).then(ok, plano); else plano();
+    }
+    else if (a === "addEtapa") { var v = $("nEtapa").value.trim(); if (v) { cur.etapas.push({ t: v.slice(0, 300), f: false }); tocar(); projeto(); $("nEtapa").focus(); } }
+    else if (a === "delEtapa") { cur.etapas.splice(i, 1); tocar(); projeto(); }
+    else if (a === "addReg") { var r = $("nReg").value.trim(); if (r) { cur.diario.push({ d: new Date().toISOString().slice(0, 10), t: r.slice(0, 3000) }); tocar(); projeto(); } }
+    else if (a === "delReg") { cur.diario.splice(i, 1); tocar(); projeto(); }
+    else if (a === "addSec") { var s = $("nSec").value.trim(); if (s) { cur.extras.push({ t: s.slice(0, 80), x: "" }); tocar(); projeto(); } }
+    else if (a === "delSec") { cur.extras.splice(i, 1); tocar(); projeto(); }
+    else if (a === "excluir") { if (confirm(t("confExc"))) { db = db.filter(function (p) { return p !== cur; }); gravar(); cur = null; render(); } }
+  });
+  $("app").addEventListener("input", function (e) {
+    var el = e.target; if (!cur) return;
+    if (el.hasAttribute("data-f")) { var k = el.getAttribute("data-f"); cur[k] = (k === "nivel" || k === "status") ? Number(el.value) : el.value; tocar();
+      if (k === "categoria") ["descricao", "publico", "recursos"].forEach(function (c) { var x = $("f_" + c); if (x) x.placeholder = guia(cur.categoria, c); }); }
+    else if (el.hasAttribute("data-et")) { cur.etapas[Number(el.getAttribute("data-et"))].t = el.value; tocar(); atualizaProx(); }
+    else if (el.hasAttribute("data-xt")) { cur.extras[Number(el.getAttribute("data-xt"))].t = el.value; tocar(); }
+    else if (el.hasAttribute("data-xx")) { cur.extras[Number(el.getAttribute("data-xx"))].x = el.value; tocar(); }
+  });
+  $("app").addEventListener("change", function (e) {
+    var el = e.target; if (!cur || !el.hasAttribute("data-chk")) return;
+    cur.etapas[Number(el.getAttribute("data-chk"))].f = el.checked; autoStatus(); tocar(); atualizaProx();
+    var f = cur.etapas.filter(function (x) { return x.f; }).length;
+    $("pb").style.width = pct(cur) + "%"; $("pt").textContent = f + "/" + cur.etapas.length + " " + t("feitas");
+  });
+  $("app").addEventListener("keydown", function (e) {
+    if (e.key !== "Enter") return;
+    var id = e.target.id, ac = id === "nEtapa" ? "addEtapa" : id === "nSec" ? "addSec" : id === "nNome" ? "criar" : "";
+    if (ac) { e.preventDefault(); var b = document.querySelector("[data-a=" + ac + "]"); if (b) b.click(); }
+  });
+  $("arq").addEventListener("change", function (e) {
+    var f = e.target.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      try {
+        var d = JSON.parse(r.result), l = Array.isArray(d) ? d : d.projetos; if (!Array.isArray(l)) throw 0;
+        var n = 0;
+        l.map(limpa).forEach(function (p) {
+          var ex = db.filter(function (x) { return x.id === p.id; })[0];
+          if (!ex) { db.push(p); n++; } else if (p.atualizado > ex.atualizado) { db[db.indexOf(ex)] = p; n++; }
+        });
+        gravar(); cur = null; render(); aviso(t("impOk") + " " + n);
+      } catch (x) { aviso(t("erroImp")); }
+      e.target.value = "";
+    };
+    r.readAsText(f);
+  });
+  $("lang").addEventListener("change", function (e) { lang = e.target.value; try { localStorage.setItem("language", lang); } catch (x) {} render(); });
+  $("tema").addEventListener("click", function () {
+    var c = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"), n = c === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", n); try { localStorage.setItem("theme", n); } catch (x) {}
+  });
+
+  // ---------- início: recebe a ideia vinda do GearSpark ----------
+  carregar();
+  var q = new URLSearchParams(location.search), msg = "";
+  if (q.get("t")) {
+    var id = (q.get("id") || "").slice(0, 80) || slug(q.get("t")), ex = db.filter(function (p) { return p.id === id; })[0];
+    if (ex) { cur = ex; msg = t("jaExiste"); }
+    else {
+      cur = limpa({ id: id, titulo: q.get("t"), categoria: q.get("c"), nivel: q.get("n"), descricao: q.get("d"), etapas: q.get("p") ? [{ t: q.get("p"), f: false }] : [] });
+      db.push(cur); gravar(); msg = t("recebida");
+    }
+    try { history.replaceState(null, "", location.pathname); } catch (e) {}
+  }
+  render();
+  if (msg) aviso(msg);
+})();
+</script>
+<!-- MÉTRICAS: cole aqui o mesmo código de contador usado na página inicial. -->
+</body>
+</html>
